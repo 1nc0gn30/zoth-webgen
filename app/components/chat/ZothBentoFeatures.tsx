@@ -15,7 +15,7 @@ export const ZothBentoFeatures: React.FC<ZothBentoFeaturesProps> = ({ onSelectCl
       mcpServers: {
         'zoth-bolt': {
           command: 'node',
-          args: ['/home/zoth/NullAITech/bolt.diy/packages/mcp-server/index.mjs'],
+          args: ['~/NullAITech/bolt.diy/packages/mcp-server/index.mjs'],
           env: {
             WEBGEN_BASE_URL: 'http://localhost:5173',
           },
@@ -116,8 +116,8 @@ export const ZothBentoFeatures: React.FC<ZothBentoFeaturesProps> = ({ onSelectCl
                   <div className="i-ph:plug-charging-fill text-lg" />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold text-white">Zoth Bolt MCP &amp; Media Asset Bridge</h2>
-                  <p className="text-xs text-[#D4AF37] font-mono">Universal AI Agent &amp; Free Media Asset MCP Server</p>
+                  <h2 className="text-base font-bold text-white">Zoth Bolt MCP & Media Asset Bridge</h2>
+                  <p className="text-xs text-[#D4AF37] font-mono">Universal AI Agent & Free Media Asset MCP Server</p>
                 </div>
               </div>
               <button

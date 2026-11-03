@@ -14,7 +14,7 @@
 # ⚡ Zoth Bolt — Full-Stack AI & Motion Architect (`:5173`)
 
 > **Where Sovereign Software & High-Craft Motion Begin.**  
-> **Zoth Bolt** is the primary Full-Stack AI, Motion Edit, and WebContainer IDE inside **[Zoth Studio v2](https://zoth.nullai.tech)** and **[ZothOS Linux 3.3](https://zothos.nullai.tech)** — proudly built upon the open-source **[`bolt.diy`](https://github.com/stackblitz-labs/bolt.diy)** foundation and supercharged into an Awwwards-grade creation powerhouse by **Neal Frazier Tech ([@1nc0gn30](https://github.com/1nc0gn30))**.
+> **Zoth Bolt** is the primary Full-Stack AI, Motion Edit, and WebContainer IDE inside **[Zoth Studio v2](https://zoth.nullai.tech)** and **[ZothOS Linux 3.3](https://zothos.nullai.tech)** — proudly built upon the open-source **[`bolt.diy`](https://github.com/stackblitz-labs/bolt.diy)** foundation and supercharged into an Awwwards-grade creation powerhouse by **1nc0gn30 • NullAI ([@1nc0gn30](https://github.com/1nc0gn30))**.
 
 ---
 
@@ -82,7 +82,7 @@ Connect Claude Code, Cursor, Antigravity (`agy`), Cline, or Hermes directly to Z
   "mcpServers": {
     "zoth-bolt": {
       "command": "node",
-      "args": ["/home/zoth/NullAITech/bolt.diy/packages/mcp-server/index.mjs"],
+      "args": ["~/NullAITech/bolt.diy/packages/mcp-server/index.mjs"],
       "env": {
         "WEBGEN_BASE_URL": "http://127.0.0.1:5173"
       }
@@ -130,5 +130,62 @@ If you appreciate local-first AI engineering and high-craft motion design, suppo
 
 ## 📜 Open-Source Lineage & Attribution
 
-- **Engineered by**: **Neal Frazier Tech ([@1nc0gn30](https://github.com/1nc0gn30))** • **[NullAI Platform](https://nullai.tech)**
+- **Engineered by**: **1nc0gn30 • NullAI ([@1nc0gn30](https://github.com/1nc0gn30))** • **[NullAI Platform](https://nullai.tech)**
 - **Open-Source Foundation**: Proudly built on the open-source **[`bolt.diy`](https://github.com/stackblitz-labs/bolt.diy)** project (MIT License) and heavily expanded for **[Zoth Studio v2](https://zoth.nullai.tech)** and **[ZothOS Linux 3.3](https://zothos.nullai.tech)**.
+
+---
+
+## 🏛️ ZothOS v3.4, Zoth Studio v2 & Obsidian Second Brain Ecosystem
+
+```mermaid
+flowchart LR
+    subgraph ZothOS["🐧 ZothOS v3.4 CLI & Braille TUI"]
+        CLI["bolt.diy --help / --json"]
+        TUI["bolt.diy-tui<br/>Unicode U+2800 2x4 Braille"]
+    end
+
+    subgraph Workstation["⚡ Sovereign Workstation"]
+        WEB["http://127.0.0.1:5173<br/>REST API & /health"]
+    end
+
+    subgraph Studio["🌌 Zoth Studio v2 & ZothOS-Lite"]
+        GODMODE["http://127.0.0.1:3000/tools/bolt.diy<br/>God-Mode Workstation"]
+        LITE["http://127.0.0.1:8145<br/>ZothOS-Lite Web Desktop"]
+    end
+
+    subgraph SecondBrain["💎 Obsidian Second Brain & STDP"]
+        TRACKER["http://127.0.0.1:8151<br/>Zoth Obsidian Tracker"]
+        NEURO["http://127.0.0.1:8094<br/>Neuro-Memory STDP Cortex"]
+        NOTE["Studio/Tools/Studio bolt.diy.md"]
+    end
+
+    CLI --> WEB
+    TUI --> WEB
+    WEB <--> GODMODE
+    WEB <--> LITE
+    WEB --> TRACKER
+    TRACKER <--> NOTE
+    NOTE <--> NEURO
+```
+
+### Cross-Surface Integration Matrix
+
+| Surface | Endpoint / Binary | Capabilities |
+| :--- | :--- | :--- |
+| **Standalone Workstation** | `http://127.0.0.1:5173` | 100% Free & Open-Access Web Deck, live `/health` & REST telemetry |
+| **Zoth Studio v2 Route** | `http://127.0.0.1:3000/tools/bolt.diy` | Interactive God-Mode component inside Zoth Studio (`https://zoth.nullai.tech`) |
+| **ZothOS v3.4 CLI & TUI** | `bolt.diy` / `bolt.diy-tui` | Global binary in `/usr/local/bin/` with Unicode `U+2800` Braille TUI & `--json` output |
+| **ZothOS-Lite Web Desktop** | `http://127.0.0.1:8145` | Browser-native KDE-style window manager & terminal launcher |
+| **Zoth Obsidian Tracker** | `http://127.0.0.1:8151` | Interactive Obsidian Second Brain vault explorer (`~/Documents/Obsidian Vault/Studio/Tools/Studio bolt.diy.md`) |
+| **Neuro-Memory STDP Cortex** | `http://127.0.0.1:8094` | 3-Factor STDP synaptic memory daemon & 21-tool MCP server |
+
+```bash
+# Inspect CLI & Unicode U+2800 Braille TUI on ZothOS v3.4
+bolt.diy --help
+bolt.diy-tui --status
+bolt.diy-tui --json
+
+# Verify Second Brain Vault & 12-Step Verification Gallery on :8151
+zoth-obsidian-tracker --verify
+```
+

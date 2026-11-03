@@ -248,7 +248,7 @@ export const STUDIO_PRESETS: StudioPreset[] = [
   },
   {
     id: 'cyberpunk-solana',
-    name: 'Cyberpunk Solana DePay',
+    name: 'Cyberpunk Solana Tip',
     description:
       'Vite React 19 + Aceternity UI + Three.js + Frosted Glass Paywall + Unbounded / DM Sans + Cyber Emerald',
     scheme: {

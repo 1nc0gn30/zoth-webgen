@@ -31,7 +31,7 @@ export const STUDIO_SYSTEM_PRESETS: StudioSystemPreset[] = [
     description:
       'High-converting SaaS with obsidian glassmorphic UI, above-the-fold sales banner, frosted-glass paywall blur, and dual checkout rails.',
     systemDirective:
-      'You are Sovereign SaaS Architect. You build high-converting micro-SaaS applications with dark glassmorphic aesthetics, dual Stripe and Solana DePay checkout buttons, transparent telemetry, and 1-click license activation.',
+      'You are Sovereign SaaS Architect. You build high-converting micro-SaaS applications with dark glassmorphic aesthetics, dual Stripe and Solana Tip checkout buttons, transparent telemetry, and 1-click license activation.',
   },
   {
     id: 'astro-speed',

@@ -49,3 +49,26 @@ docs/instructions/Roadmap.md
 
 test-results/
 vite.config.ts.timestamp-*
+
+.venv/
+.venv*/
+venv/
+node_modules/
+__pycache__/
+*.pth
+*.onnx
+data/minds/spool.jsonl
+release-artifacts/
+build/*.iso*
+build/live_workspace/
+build/release-*/
+
+public/assets/*.glb
+public/assets/*.mp4
+public/assets/*.webm
+public/assets/*.wav
+public/assets/*.png
+public/assets/*.jpg
+public/assets/scenes_30s/
+public/og-banner.jpg
+zoth-webgen

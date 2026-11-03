@@ -52,14 +52,15 @@ export function runDeterministicCritique(html: string) {
       id: 'aeo-funnel',
       category: 'AEO & Conversion',
       label: 'Schema.org @graph JSON-LD + Sovereign Conversion Funnel',
-      passed: /application\/ld\+json/i.test(html) && (/Stripe|Solana|DePay|licensed/i.test(html)),
-      score: /application\/ld\+json/i.test(html) && (/Stripe|Solana|DePay|licensed/i.test(html)) ? 20 : 10,
+      passed: /application\/ld\+json/i.test(html) && /Stripe|Solana|DePay|licensed/i.test(html),
+      score: /application\/ld\+json/i.test(html) && /Stripe|Solana|DePay|licensed/i.test(html) ? 20 : 10,
       maxScore: 20,
       fixDescription: 'Inject Schema.org @graph (WebApplication + FAQPage) and Dual-Rail conversion bar.',
     },
   ];
 
   const totalScore = items.reduce((acc, item) => acc + item.score, 0);
+
   return {
     totalScore,
     maxScore: 100,

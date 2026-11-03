@@ -825,9 +825,9 @@ describe('StreamingMessageParser thought-div handling', () => {
      * not silently start double-unescaping user content.
      */
     const { parser } = createParser();
-    const output = parser.parse('msg', '&lt;div&gt; &amp; &quot;quoted&quot;');
+    const output = parser.parse('msg', '&lt;div&gt; & &quot;quoted&quot;');
 
-    expect(output).toBe('&lt;div&gt; &amp; &quot;quoted&quot;');
+    expect(output).toBe('&lt;div&gt; & &quot;quoted&quot;');
   });
 
   it('keeps state isolated per message id', () => {

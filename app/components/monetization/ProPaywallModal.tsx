@@ -152,12 +152,12 @@ export const ProPaywallModal: React.FC = () => {
           <div className="space-y-4">
             <div className="flex items-center gap-2 text-[#D4AF37]">
               <div className="i-ph:key-duotone text-2xl" />
-              <h3 className="text-lg font-bold">Activate Pro License</h3>
+              <h3 className="text-lg font-bold">100% Open Access</h3>
             </div>
 
             <p className="text-xs text-bolt-elements-textSecondary">
-              Enter your Stripe receipt email, transaction hash, or license key to permanently activate Zoth Bolt Pro
-              on this device:
+              Enter your Stripe receipt email, transaction hash, or license key to permanently activate Zoth Bolt Pro on
+              this device:
             </p>
 
             <form onSubmit={handleActivateSubmit} className="space-y-3">

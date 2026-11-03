@@ -50,7 +50,7 @@ export const SalesFunnelBanner: React.FC = () => {
                 className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#D4AF37] via-[#C5A028] to-[#997B1A] px-3.5 py-1.5 text-xs font-bold text-black shadow-[0_0_15px_rgba(212,175,55,0.3)] transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
               >
                 <span>💳</span>
-                <span>Unlock Pro ($19)</span>
+                <span>☕ Buy Us a Coffee</span>
               </a>
 
               <button

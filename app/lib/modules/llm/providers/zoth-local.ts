@@ -39,7 +39,7 @@ function stripAnsi(text: string): string {
 }
 
 function findRealOpenCode(): string | null {
-  const homeDir = process.env.HOME || '/home/zoth';
+  const homeDir = process.env.HOME || '/root';
 
   const candidates = [
     `${homeDir}/.local/bin/opencode`,
@@ -101,7 +101,7 @@ function formatPromptForCli(prompt: any[]): string {
 }
 
 function resolveExecutable(cmd: string): string {
-  const homeDir = process.env.HOME || '/home/zoth';
+  const homeDir = process.env.HOME || '/root';
 
   const candidates = [`${homeDir}/.local/bin/${cmd}`, `/usr/local/bin/${cmd}`, `/usr/bin/${cmd}`];
 
@@ -141,7 +141,7 @@ function createCliLanguageModel(
   runOptions?: { cwd?: string; timeoutMs?: number; binPath?: string; streamFormat?: 'grok-json' },
 ): LanguageModelV1 {
   const binPath = runOptions?.binPath || resolveExecutable(command);
-  const homeDir = process.env.HOME || '/home/zoth';
+  const homeDir = process.env.HOME || '/root';
   const userName = process.env.USER || 'zoth';
   const cwd = runOptions?.cwd || process.cwd();
   const timeoutMs = runOptions?.timeoutMs || 0;
@@ -408,7 +408,12 @@ function createInstantBoltArchitectModel(): LanguageModelV1 {
     const rawUser = (userMatch ? userMatch[1] : promptText).trim();
     const firstLine = rawUser.split('\n').find((l) => l.trim().length > 3) || 'Zoth Bolt Sovereign Studio';
     const title = firstLine.replace(/[#*`]/g, '').trim().slice(0, 56) || 'Zoth Bolt Sovereign Studio';
-    const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'zoth-bolt-app';
+
+    const slug =
+      title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'zoth-bolt-app';
 
     const pkgJson = JSON.stringify(
       {
@@ -500,7 +505,7 @@ function createInstantBoltArchitectModel(): LanguageModelV1 {
       </article>
       <article class="card">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="48" height="48"><circle cx="60" cy="60" r="52" fill="#06140E" stroke="#10B981" stroke-width="3"/><path d="M60 22 C88 28 96 58 60 98 C24 58 32 28 60 22 Z" fill="#10B981" opacity="0.85"/></svg>
-        <h3>Curated SVG &amp; Pixel Vault</h3>
+        <h3>Curated SVG & Pixel Vault</h3>
         <p>Embedded multi-layered vector gradients, crisp 16-bit pixel sprites, and Iconify 200k+ icon integration.</p>
       </article>
       <article class="card">
@@ -581,6 +586,7 @@ npm run dev
     async doGenerate(options: LanguageModelV1CallOptions) {
       const promptText = formatPromptForCli(options.prompt);
       const text = buildArtifactText(promptText);
+
       return {
         text,
         finishReason: 'stop',
@@ -591,6 +597,7 @@ npm run dev
     async doStream(options: LanguageModelV1CallOptions) {
       const promptText = formatPromptForCli(options.prompt);
       const text = buildArtifactText(promptText);
+
       const stream = new ReadableStream<LanguageModelV1StreamPart>({
         start(controller) {
           controller.enqueue({ type: 'text-delta', textDelta: text });
@@ -602,6 +609,7 @@ npm run dev
           controller.close();
         },
       });
+
       return {
         stream,
         rawCall: { rawPrompt: promptText, rawSettings: {} },
@@ -611,7 +619,6 @@ npm run dev
 }
 
 export default class ZothLocalProvider extends BaseProvider {
-
   name = 'ZothLocal';
   getApiKeyLink = 'https://nullai.tech';
   labelForGetApiKey = 'ZothOS Local Engines (No API Key Required)';
@@ -820,7 +827,7 @@ export default class ZothLocalProvider extends BaseProvider {
     const bench = scratchDir();
 
     if (model === 'grok-cli') {
-      const homeDir = process.env.HOME || '/home/zoth';
+      const homeDir = process.env.HOME || '/root';
 
       return createCliLanguageModel(
         'grok-cli',

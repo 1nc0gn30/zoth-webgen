@@ -1,7 +1,7 @@
 import React from 'react';
+import { MOTION_EDIT_TEMPLATES } from '~/lib/modules/design-libraries/media-packs';
 import type { Template } from '~/types/template';
 import { STARTER_TEMPLATES } from '~/utils/constants';
-import { MOTION_EDIT_TEMPLATES } from '~/lib/modules/design-libraries/media-packs';
 
 interface FrameworkLinkProps {
   template: Template;
@@ -90,7 +90,7 @@ const DESIGN_2026_STACKS = [
     badge: 'Stripe + Solana • Dark Glass',
     accent: '#10B981',
     prompt:
-      'Build a production-grade 2026 Micro-SaaS with obsidian glassmorphic UI, dual Stripe + Solana DePay payment rails, an interactive above-the-fold sales banner, frosted-glass output paywall, and 1-click license activation.',
+      'Build a production-grade 2026 Micro-SaaS with obsidian glassmorphic UI, dual Stripe + Solana Tip payment rails, an interactive above-the-fold sales banner, frosted-glass output paywall, and 1-click license activation.',
   },
   {
     id: 'agent-orchestrator',
@@ -205,7 +205,7 @@ const StarterTemplates: React.FC<StarterTemplatesProps> = ({ onSelectPrompt }) =
         <div className="flex items-center justify-between mb-2 px-1">
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            Motion Edit &amp; Uncommon Shader Templates
+            Motion Edit & Uncommon Shader Templates
           </span>
           <span className="text-[10px] font-mono text-white/40">15s Showreels · @teknium · Pixel Art</span>
         </div>

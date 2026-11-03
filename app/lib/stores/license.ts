@@ -3,7 +3,7 @@ import { atom } from 'nanostores';
 export const kProLicense = 'zoth_pro_licensed';
 export const kLicenseKey = 'zoth_license_key';
 
-export const STRIPE_CHECKOUT_URL = 'https://buy.stripe.com/cNiaEWaEldKo6Tm1C0fw40D';
+export const STRIPE_CHECKOUT_URL = 'https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X';
 export const SOLANA_RECEIVER = 'GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK';
 export const BITCOIN_RECEIVER = 'bc1p2dr247zklh8pnffak0ew7m82u2w8gx25ys28x7aavr95z674ydzsfw500t';
 export const DEPAY_INTEGRATION_ID = '428790dd-7ad1-407c-8ecf-c048c77a4cb8';
