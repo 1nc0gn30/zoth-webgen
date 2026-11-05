@@ -916,6 +916,22 @@
       setInterval(drawShaderCanvas, 120);
     });
   </script>
-  <script src="/assets/sovereign-upgrade.js" defer></script>
+  
+
+  <script src="/sovereign_tutorial.js"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", function() {
+      if (window.createSovereignTutorial) {
+        window.createSovereignTutorial({
+          toolId: "zoth-bolt",
+          toolName: "Zoth Bolt",
+          tagline: "Blazing-fast in-browser AI coding sandbox and multi-file project scaffolder!",
+          accentColor: "#38BDF8",
+          steps: [{"icon": "\u26a1", "title": "Code at Lightning Speed", "desc": "Scaffold and edit full-stack web applications with live hot-reloading directly inside your browser."}, {"icon": "\ud83d\udcc1", "title": "Multi-File Virtual Workspace", "desc": "Create React, Vue, HTML, and Node projects with a complete virtual filesystem and zero install time."}, {"icon": "\ud83d\ude80", "title": "Instant 1-Click Deploy", "desc": "Push your working code straight to Netlify, GitHub, or download as a clean ZIP package."}]
+        });
+      }
+    });
+  </script>
+
 </body>
 </html>
