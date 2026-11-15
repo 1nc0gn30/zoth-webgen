@@ -70,6 +70,7 @@
       letter-spacing: 0.02em;
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
     }
     .badge-pill {
@@ -113,9 +114,9 @@
     }
     .btn-gold:hover { filter: brightness(1.08); }
     .btn-sol {
-      background: rgba(20, 241, 149, 0.13);
-      color: #14F195;
-      border-color: rgba(20, 241, 149, 0.4);
+      background: #047857;
+      color: #FFFFFF;
+      border-color: #10B981;
     }
     .btn-outline {
       background: rgba(255, 255, 255, 0.04);
@@ -142,6 +143,10 @@
     @media (max-width: 1080px) {
       .workspace { grid-template-columns: 1fr; }
     }
+    @media (max-width: 768px) {
+      .bento-preview { grid-template-columns: 1fr !important; }
+      .asset-row { grid-template-columns: repeat(2, 1fr) !important; }
+    }
     .pane {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -149,6 +154,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      min-width: 0;
     }
     .pane-header {
       padding: 12px 16px;
@@ -157,6 +163,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
     }
     .pane-title {
@@ -419,8 +426,86 @@
       z-index: 100;
     }
   </style>
+<!-- SEO/AEO alchemist · Hermes 24h parity mission -->
+  <!-- OpenGraph & Twitter Cards -->
+  <meta property="og:title" content="Zoth Bolt" />
+  <meta property="og:description" content="Flagship Full-Stack AI Web & Motion Architect on 127.0.0.1:5173. Supports 23+ AI providers, local CLI agents, 6 Motion Edit templates, 16-bit Pixel Art SVGs, and live WebContainer preview." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zoth.nullai.tech/tools/zoth-bolt" />
+  <meta property="og:image" content="https://zoth.nullai.tech/og-zoth.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@1nc0gn30" />
+  <meta name="twitter:creator" content="@1nc0gn30" />
+  <meta name="twitter:title" content="Zoth Bolt" />
+  <meta name="twitter:description" content="Flagship Full-Stack AI Web & Motion Architect on 127.0.0.1:5173. Supports 23+ AI providers, local CLI agents, 6 Motion Edit templates, 16-bit Pixel Art SVGs, and live WebContainer preview." />
+  <meta name="twitter:image" content="https://zoth.nullai.tech/og-zoth.png" />
+  <!-- Schema.org Graph (SoftwareApplication + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": [
+          "WebApplication",
+          "SoftwareApplication"
+        ],
+        "name": "Zoth Bolt",
+        "url": "https://zoth.nullai.tech/tools/zoth-bolt",
+        "applicationCategory": "Autonomous Web",
+        "operatingSystem": "Linux, ZothOS, Web",
+        "softwareVersion": "3.5.0",
+        "description": "Flagship Full-Stack AI Web & Motion Architect on 127.0.0.1:5173. Supports 23+ AI providers, local CLI agents, 6 Motion Edit templates, 16-bit Pixel Art SVGs, and live WebContainer preview.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "Neal Frazier Tech (@1nc0gn30) • NullAI Platform",
+          "url": "https://nullai.tech"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Zoth Bolt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Zoth Bolt is a local-first full-stack AI web & motion architect from the NullAI / ZothOS sovereign arsenal with 23+ providers, Motion Edit templates, and WebContainer preview."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I run Zoth Bolt locally?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It then serves on http://127.0.0.1:5173 (assigned local port 5173). It also ships as a Zoth Studio route at https://zoth.nullai.tech/tools/zoth-bolt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Zoth Bolt free, or is there a paywall?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "100% Free & Open-Access — no paywall, no blur-lock, no trial gate. Optional support is accepted via Buy Us a Coffee on Stripe (https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X) and the Solana tip address GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+
+  <div id="zoth-coffee-support-bar" style="background: linear-gradient(90deg, rgba(16,185,129,0.14), rgba(212,175,55,0.16)); border-bottom: 1px solid rgba(212,175,55,0.35); padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; z-index: 9999;">
+    <span style="background: #065F46; color: #FFFFFF; padding: 4px 10px; border-radius: 6px; font-weight: 800;">✦ 100% FREE &amp; OPEN ACCESS · ZERO PAYWALLS</span>
+    <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" style="background: #D4AF37; color: #08080B; padding: 4px 12px; border-radius: 6px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">☕ Buy Us a Coffee (Stripe)</a>
+    <button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK');this.textContent='✓ Copied: GG2eQbVh...dXoK';" title="Solana Tip Address: GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK" style="background: #047857; color: #FFFFFF; border: 1px solid #10B981; padding: 4px 12px; border-radius: 6px; font-weight: 800; font-family: inherit; font-size: 11px; cursor: pointer;">◎ Solana Tip: GG2eQbVh...dXoK</button>
+  </div>
 
   <header class="topbar">
     <div class="brand">
@@ -439,8 +524,8 @@
 
     <div class="top-actions">
       <a class="btn btn-gold" href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">☕ Buy Us a Coffee (Stripe)</a>
-      <a class="btn btn-sol" href="solana:GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK" onclick="navigator.clipboard&&navigator.clipboard.writeText('GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK');this.textContent='✓ Copied Solana Tip!';">◎ Solana Tip: GG2e...dXoK</a>
-      <a class="btn btn-outline" href="http://127.0.0.1:3000/tools/bolt.diy">Open Studio God-Mode ↗</a>
+      <button type="button" class="btn btn-sol" onclick="navigator.clipboard&&navigator.clipboard.writeText('GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK');this.textContent='✓ Copied: GG2eQbVh...dXoK';" title="Solana Tip Address: GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK">◎ Solana Tip: GG2eQbVh...dXoK</button>
+      <a class="btn btn-outline" href="http://127.0.0.1:3000/tools/zoth-bolt">Open Studio God-Mode ↗</a>
     </div>
   </header>
 
@@ -580,11 +665,11 @@
       <!-- TAB 1: LIVE PREVIEW -->
       <div class="pane-body" id="tab-preview">
         <div class="preview-toolbar">
-          <div style="display: flex; align-items: center; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
             <span class="url-bar" id="preview-url-pill">http://localhost:5173/preview/claude-15s-showreel</span>
             <span class="badge-pill" id="ast-status-pill">✔ AST &amp; SCHEMA.ORG VERIFIED</span>
           </div>
-          <div style="display: flex; gap: 6px;">
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
             <button class="btn btn-outline active" id="shader-btn-braille" onclick="setShaderMode('braille')">⣿ Braille U+2800</button>
             <button class="btn btn-outline" id="shader-btn-dither" onclick="setShaderMode('dither')">▦ Bayer 8×8 Dither</button>
             <button class="btn btn-outline" id="shader-btn-ascii" onclick="setShaderMode('ascii')"># ASCII CRT</button>
@@ -638,6 +723,16 @@
       </div>
     </section>
   </main>
+
+  <footer style="margin: 8px auto 20px; max-width: 1600px; width: calc(100% - 40px); padding: 14px 18px; border: 1px solid rgba(212,175,55,0.25); border-radius: 10px; background: rgba(10,12,18,0.94); font-family: var(--mono); font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+    <span>Engineered by <strong style="color: var(--text);">Neal Frazier Tech (@1nc0gn30) • NullAI Platform</strong> · 100% Open-Access Utility</span>
+    <span style="display: inline-flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+      <a href="https://github.com/1nc0gn30/zoth-webgen" target="_blank" rel="noopener noreferrer" style="color: var(--gold-light); text-decoration: none;">GitHub (zoth-webgen)</a>
+      <a href="https://nullai.tech" target="_blank" rel="noopener noreferrer" style="color: var(--cyan); text-decoration: none;">NullAI Platform</a>
+      <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" style="color: var(--gold); text-decoration: none;">☕ Buy Us a Coffee</a>
+      <span>Solana: <code style="color: var(--emerald);">GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK</code></span>
+    </span>
+  </footer>
 
   <div id="status-toast"></div>
 

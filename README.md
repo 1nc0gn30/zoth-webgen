@@ -189,3 +189,14 @@ bolt.diy-tui --json
 zoth-obsidian-tracker --verify
 ```
 
+---
+
+## ☕ Support & Attribution
+
+Engineered by **Neal Frazier Tech (@1nc0gn30) • NullAI Platform** · [GitHub (zoth-webgen)](https://github.com/1nc0gn30/zoth-webgen) · [NullAI Platform](https://nullai.tech)
+
+Zoth Bolt is 100% free and open-access with zero paywalls. Optional support:
+- [Buy Us a Coffee (Stripe)](https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X)
+- **Solana Tip Address**: `GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK`
+
+
