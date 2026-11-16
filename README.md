@@ -199,4 +199,23 @@ Zoth Bolt is 100% free and open-access with zero paywalls. Optional support:
 - [Buy Us a Coffee (Stripe)](https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X)
 - **Solana Tip Address**: `GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK`
 
+## Sovereign Surfaces
 
+_Machine-generated surface inventory (docs/tools/layerD_probe.py). Do not hand-edit; re-run the probe instead.
+
+**What it does.** Zoth Bolt — Zoth Bolt (v2.5.0) — Flagship sovereign full-stack AI web, 3D shader, and motion architect on :5173 with local Ollama, 19+ LLM providers, and WebContainer live synthesis.
+
+**Category.** Autonomous Web  ·  **Version.** 3.5.0  ·  **Execution type.** `local_cli`
+
+**Architecture & port.** Canonical source: `/home/zoth/NullAITech/bolt.diy`. Assigned `localPort` **5173** (`http://127.0.0.1:5173`).
+
+**ZothOS CLI usage.**
+
+```bash
+zoth-bolt --help     # exit 0
+zoth-bolt --json     # exit 0
+```
+
+**Zoth Studio route.** https://zoth.nullai.tech/tools/zoth-bolt
+
+_Verified 2026-11-15 across the three install surfaces (`/usr/local/bin`, `~/.local/bin`, `zoth-os/config/includes.chroot/usr/local/bin`)._
