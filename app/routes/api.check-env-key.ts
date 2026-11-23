@@ -1,4 +1,5 @@
 import type { LoaderFunction } from '@remix-run/cloudflare';
+import { hasServerEnvKey } from '~/lib/.server/llm/zoth-credentials';
 import { getApiKeysFromCookie } from '~/lib/api/cookies';
 import { LLMManager } from '~/lib/modules/llm/manager';
 
@@ -13,7 +14,16 @@ export const loader: LoaderFunction = async ({ context, request }) => {
   const llmManager = LLMManager.getInstance(context?.cloudflare?.env as any);
   const providerInstance = llmManager.getProvider(provider);
 
-  if (!providerInstance || !providerInstance.config.apiTokenKey) {
+  if (!providerInstance) {
+    return Response.json({ isSet: false });
+  }
+
+  if (provider === 'AntigravityGateway') {
+    // Keyless local gateway: the Antigravity proxy holds credentials, no env key needed.
+    return Response.json({ isSet: true });
+  }
+
+  if (!providerInstance.config.apiTokenKey) {
     return Response.json({ isSet: false });
   }
 
@@ -34,7 +44,9 @@ export const loader: LoaderFunction = async ({ context, request }) => {
     apiKeys?.[provider] ||
     (context?.cloudflare?.env as Record<string, any>)?.[envVarName] ||
     process.env[envVarName] ||
-    llmManager.env[envVarName]
+    llmManager.env[envVarName] ||
+    hasServerEnvKey(provider, process.env) ||
+    hasServerEnvKey(provider, llmManager.env as Record<string, string | undefined>)
   );
 
   return Response.json({ isSet });

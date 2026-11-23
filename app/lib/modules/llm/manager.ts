@@ -22,7 +22,25 @@ function logDynamicModelFailure(providerName: string, err: unknown) {
  * Providers exposed to the app. Every other provider in ./registry stays
  * unregistered, so its models never reach the model picker.
  */
-const ENABLED_PROVIDERS = new Set(['Google', 'Anthropic', 'OpenAI', 'Deepseek', 'Groq', 'OpenRouter', 'ZothLocal']);
+const ENABLED_PROVIDERS = new Set([
+  'Google',
+  'Anthropic',
+  'OpenAI',
+  'Deepseek',
+  'Groq',
+  'OpenRouter',
+  'Github',
+  'Mistral',
+  'Together',
+  'Fireworks',
+  'Cerebras',
+  'xAI',
+  'Perplexity',
+  'Hyperbolic',
+  'Z.ai',
+  'ZothLocal',
+  'AntigravityGateway',
+]);
 
 export class LLMManager {
   private static _instance: LLMManager;

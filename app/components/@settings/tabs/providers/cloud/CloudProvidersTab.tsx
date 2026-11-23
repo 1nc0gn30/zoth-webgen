@@ -31,7 +31,7 @@ type ProviderName =
   | 'OpenRouter'
   | 'Perplexity'
   | 'Together'
-  | 'XAI';
+  | 'xAI';
 
 // Update the PROVIDER_ICONS type to use the ProviderName type
 const PROVIDER_ICONS: Record<ProviderName, IconType> = {
@@ -49,7 +49,7 @@ const PROVIDER_ICONS: Record<ProviderName, IconType> = {
   OpenRouter: FaCloud,
   Perplexity: SiPerplexity,
   Together: BsCloud,
-  XAI: BsRobot,
+  xAI: BsRobot,
 };
 
 // Update PROVIDER_DESCRIPTIONS to use the same type

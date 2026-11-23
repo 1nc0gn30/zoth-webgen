@@ -207,7 +207,7 @@ _Machine-generated surface inventory (docs/tools/layerD_probe.py). Do not hand-e
 
 **Category.** Autonomous Web  ·  **Version.** 3.5.0  ·  **Execution type.** `local_cli`
 
-**Architecture & port.** Canonical source: `/home/zoth/NullAITech/bolt.diy`. Assigned `localPort` **5173** (`http://127.0.0.1:5173`).
+**Architecture & port.** Canonical source: `~/NullAITech/bolt.diy`. Assigned `localPort` **5173** (`http://127.0.0.1:5173`).
 
 **ZothOS CLI usage.**
 

@@ -1,12 +1,44 @@
 import { cloudflareDevProxyVitePlugin as remixCloudflareDevProxy, vitePlugin as remixVitePlugin } from '@remix-run/dev';
 import UnoCSS from 'unocss/vite';
-import { defineConfig, type ViteDevServer } from 'vite';
+import { defineConfig, type Plugin, type ViteDevServer } from 'vite';
 import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import { optimizeCssModules } from 'vite-plugin-optimize-css-modules';
 import tsconfigPaths from 'vite-tsconfig-paths';
 import * as dotenv from 'dotenv';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+/* Vite 8 (rolldown optimizer) does not run the polyfill plugin's esbuild
+   shim-resolver, so prebundled chunks keep bare `vite-plugin-node-polyfills/
+   shims/*` imports the browser cannot resolve (blank app). Alias them to the
+   real dist files so both the optimizer and the dev transform resolve them. */
+const polyfillShim = (name: string) =>
+  fileURLToPath(new URL(`./node_modules/vite-plugin-node-polyfills/shims/${name}/dist/index.js`, import.meta.url));
+
+/* WebContainer needs SharedArrayBuffer -> crossOriginIsolated -> COOP/COEP on
+   EVERY response, not just SSR HTML (entry.server.tsx only covers that).
+   Vite 8's transform middleware bypasses server.headers for .js modules and
+   zothDepsMimeGuardPlugin sends its own headers, so hook writeHead once before
+   any middleware runs and stamp the headers on every response. */
+function zothIsolationHeadersPlugin(): Plugin {
+  return {
+    name: 'zoth-isolation-headers',
+    enforce: 'pre',
+    configureServer(server) {
+      server.middlewares.use((_req, res, next) => {
+        const orig = res.writeHead.bind(res);
+        res.writeHead = ((statusCode: number, ...args: unknown[]) => {
+          res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+          res.setHeader('Cross-Origin-Embedder-Policy', 'require-corp');
+          res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+          return (orig as (...a: unknown[]) => ReturnType<typeof res.writeHead>)(statusCode, ...args);
+        }) as typeof res.writeHead;
+        next();
+      });
+    },
+  };
+}
 
 // Load environment variables from multiple files
 dotenv.config({ path: '.env.local' });
@@ -20,6 +52,13 @@ export default defineConfig((config) => {
     },
     build: {
       target: 'esnext',
+    },
+    resolve: {
+      alias: {
+        'vite-plugin-node-polyfills/shims/buffer': polyfillShim('buffer'),
+        'vite-plugin-node-polyfills/shims/global': polyfillShim('global'),
+        'vite-plugin-node-polyfills/shims/process': polyfillShim('process'),
+      },
     },
     optimizeDeps: {
       include: [
@@ -112,6 +151,16 @@ export default defineConfig((config) => {
       host: '127.0.0.1',
       port: 5173,
       strictPort: true,
+      /* WebContainer needs SharedArrayBuffer → crossOriginIsolated, which
+         requires COOP/COEP on EVERY response. entry.server.tsx only covers
+         SSR HTML; Vite-served modules/assets need them too, or the container
+         worker dies with "SharedArrayBuffer transfer requires
+         self.crossOriginIsolated". Loopback-only bind keeps this safe. */
+      headers: {
+        'Cross-Origin-Opener-Policy': 'same-origin',
+        'Cross-Origin-Embedder-Policy': 'require-corp',
+        'Cross-Origin-Resource-Policy': 'cross-origin',
+      },
       warmup: {
         clientFiles: [
           './app/root.tsx',
@@ -154,6 +203,7 @@ export default defineConfig((config) => {
       }),
       UnoCSS(),
       tsconfigPaths(),
+      zothIsolationHeadersPlugin(),
       zothDepsMimeGuardPlugin(),
       chrome129IssuePlugin(),
       config.mode === 'production' && optimizeCssModules({ apply: 'build' }),
@@ -215,7 +265,34 @@ function zothDepsMimeGuardPlugin() {
               isMap ? 'application/json; charset=utf-8' : 'application/javascript; charset=utf-8',
             );
             res.setHeader('Cache-Control', 'no-cache');
-            res.end(fs.readFileSync(resolvedFile));
+            let text = fs.readFileSync(resolvedFile, 'utf8');
+            /* Vite 8's rolldown optimizer leaves bare polyfill-shim imports in
+               prebundled chunks (the plugin's esbuild resolver never runs).
+               Rewrite them to the optimized shim files the browser can load. */
+            if (!isMap) {
+              /* Version every intra-deps import the same way Vite's import
+                 analysis versions app-side imports (?v=browserHash). Without
+                 this, "./react.js" and "react.js?v=…" load as two modules and
+                 React's shared internals end up null (duplicate React). */
+              let browserHash = '';
+              try {
+                browserHash = JSON.parse(fs.readFileSync(path.join(viteDir, 'deps', '_metadata.json'), 'utf8')).browserHash || '';
+              } catch { /* metadata absent — keep unversioned */ }
+              const vq = browserHash ? `?v=${browserHash}` : '';
+              const shims: Array<[string, string]> = [
+                ['buffer', 'vite-plugin-node-polyfills_shims_buffer.js'],
+                ['global', 'vite-plugin-node-polyfills_shims_global.js'],
+                ['process', 'vite-plugin-node-polyfills_shims_process.js'],
+              ];
+              for (const [name, file] of shims) {
+                text = text.replaceAll(
+                  `"vite-plugin-node-polyfills/shims/${name}"`,
+                  `"/node_modules/.vite/deps/${file}${vq}"`,
+                );
+              }
+              text = text.replace(/(from\s*|import\(\s*)"\.\/([^"]+)"/g, (_m, lead, rel) => `${lead}"/node_modules/.vite/deps/${rel}${vq}"`);
+            }
+            res.end(text);
             return;
           }
         }

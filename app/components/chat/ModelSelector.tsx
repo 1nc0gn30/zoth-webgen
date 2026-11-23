@@ -99,6 +99,46 @@ export const CLOUD_MODEL_PRESETS: CloudModelPreset[] = [
     icon: '⚡',
     description: 'Ultra-low latency LPU cloud inference via Groq',
   },
+  {
+    id: 'agy-gemini-flash',
+    name: 'Gemini Flash · AGY',
+    providerName: 'AntigravityGateway',
+    modelName: 'gemini-3.8-flash-high',
+    badge: 'LOCAL GATEWAY',
+    badgeType: 'fast',
+    icon: '☁️',
+    description: 'Gemini via the local Antigravity gateway — no API key needed, proxy holds credentials.',
+  },
+  {
+    id: 'agy-claude-sonnet',
+    name: 'Claude Sonnet · AGY',
+    providerName: 'AntigravityGateway',
+    modelName: 'claude-sonnet-5-5-high',
+    badge: 'LOCAL GATEWAY',
+    badgeType: 'frontier',
+    icon: '☁️',
+    description: 'Claude Sonnet via the local Antigravity gateway — keyless from this machine.',
+  },
+  {
+    id: 'agy-claude-opus',
+    name: 'Claude Opus · AGY',
+    providerName: 'AntigravityGateway',
+    modelName: 'claude-opus-5-5-high',
+    badge: 'LOCAL GATEWAY',
+    badgeType: 'flagship',
+    icon: '☁️',
+    description: 'Claude Opus flagship via the local Antigravity gateway.',
+  },
+  {
+    id: 'agy-gpt-oss',
+    name: 'GPT-OSS 120B · AGY',
+    providerName: 'AntigravityGateway',
+    modelName: 'gpt-oss-120b-medium',
+    badge: 'LOCAL GATEWAY',
+    badgeType: 'reasoning',
+    icon: '☁️',
+    description: 'OpenAI gpt-oss 120B via the local Antigravity gateway.',
+  },
 ];
 
 export const LOCAL_HARNESS_PRESETS: CloudModelPreset[] = [
@@ -442,7 +482,7 @@ export const ModelSelector = ({
 
   const filteredProviders = useMemo(() => {
     const callableProviders = providerList.filter((p) => {
-      if (p.name === 'ZothLocal') {
+      if (p.name === 'ZothLocal' || p.name === 'AntigravityGateway') {
         return true;
       }
 
@@ -652,7 +692,10 @@ export const ModelSelector = ({
 
   const visibleCloudPresets = useMemo(() => {
     return CLOUD_MODEL_PRESETS.filter((preset) => {
-      const hasKey = Boolean(apiKeys?.[preset.providerName]?.trim()) || Boolean(envKeyStatus[preset.providerName]);
+      const keylessLocal = preset.providerName === 'AntigravityGateway';
+
+      const hasKey =
+        keylessLocal || Boolean(apiKeys?.[preset.providerName]?.trim()) || Boolean(envKeyStatus[preset.providerName]);
 
       if (!hasKey) {
         return false;

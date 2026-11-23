@@ -25,7 +25,7 @@ export interface Shortcuts {
 }
 
 export const URL_CONFIGURABLE_PROVIDERS = ['Ollama', 'LMStudio', 'OpenAILike'];
-export const LOCAL_PROVIDERS = ['ZothLocal', 'OpenAILike', 'LMStudio', 'Ollama'];
+export const LOCAL_PROVIDERS = ['ZothLocal', 'AntigravityGateway', 'OpenAILike', 'LMStudio', 'Ollama'];
 
 export type ProviderSetting = Record<string, IProviderConfig>;
 
@@ -96,7 +96,10 @@ const getInitialProviderSettings = (): ProviderSetting => {
          * Ollama and LM Studio stay off until a local server is configured.
          * ZothLocal is the on-machine agent row and is ready without an API key.
          */
-        enabled: provider.name === 'ZothLocal' || !LOCAL_PROVIDERS.includes(provider.name),
+        enabled:
+          provider.name === 'ZothLocal' ||
+          provider.name === 'AntigravityGateway' ||
+          !LOCAL_PROVIDERS.includes(provider.name),
       },
     };
   });

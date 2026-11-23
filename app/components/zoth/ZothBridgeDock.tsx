@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { soulPanelOpenAtom } from '~/lib/stores/soul';
-import { pendingPromptAppendAtom } from '~/lib/stores/studioStore';
+import { pendingPromptAppendAtom, isAIStudioOpenAtom, studioInitialTabAtom } from '~/lib/stores/studioStore';
 
 interface BridgeStatus {
   studio: boolean;
@@ -137,6 +137,20 @@ export function ZothBridgeDock({ onInject, onOpenAgy, onOpenStudio }: ZothBridge
               className="text-left px-2 py-1.5 text-[11px] font-mono rounded bg-transparent border-0"
               style={{ color: '#E8E4D9' }}
               onClick={() => {
+                studioInitialTabAtom.set('tools');
+                isAIStudioOpenAtom.set(true);
+                onOpenStudio?.();
+                setMenuOpen(false);
+              }}
+            >
+              Studio Tools
+            </button>
+            <button
+              type="button"
+              className="text-left px-2 py-1.5 text-[11px] font-mono rounded bg-transparent border-0"
+              style={{ color: '#E8E4D9' }}
+              onClick={() => {
+                studioInitialTabAtom.set('console');
                 onOpenStudio?.();
                 setMenuOpen(false);
               }}

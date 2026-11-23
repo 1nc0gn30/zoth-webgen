@@ -272,11 +272,32 @@ export const ChatImpl = memo(
       // console.log(prompt, searchParams, model, provider);
 
       if (prompt) {
+        /*
+         * Zoth orchestrator handoff: ?model= and ?provider= select the
+         * agent before the first message is appended.
+         */
+        const urlModel = searchParams.get('model');
+        const urlProviderName = searchParams.get('provider');
+
+        if (urlProviderName) {
+          const urlProvider = PROVIDER_LIST.find((p) => p.name === urlProviderName);
+
+          if (urlProvider) {
+            setProvider(urlProvider as ProviderInfo);
+            Cookies.set('selectedProvider', urlProvider.name, { expires: 30 });
+          }
+        }
+
+        if (urlModel) {
+          setModel(urlModel);
+          Cookies.set('selectedModel', urlModel, { expires: 30 });
+        }
+
         setSearchParams({});
         runAnimation();
         append({
           role: 'user',
-          content: `[Model: ${model}]\n\n[Provider: ${provider.name}]\n\n${prompt}`,
+          content: `[Model: ${urlModel || model}]\n\n[Provider: ${urlProviderName || provider.name}]\n\n${prompt}`,
         });
       }
     }, [model, provider, searchParams]);
