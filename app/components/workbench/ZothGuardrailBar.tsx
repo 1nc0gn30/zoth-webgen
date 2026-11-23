@@ -129,7 +129,7 @@ Sitemap: https://zoth.nullai.tech/sitemap.xml
             '    <meta property="og:title" content="Zoth Bolt Sovereign App" />',
             '    <meta property="og:description" content="Engineered with Zoth Bolt by 1nc0gn30 (@1nc0gn30) • NullAI Platform" />',
             '    <meta property="og:type" content="website" />',
-            '    <meta property="og:image" content="https://zoth.nullai.tech/og-banner.png" />',
+            '    <meta property="og:image" content="https://zoth.nullai.tech/og-banner.jpg" />',
             '    <meta name="twitter:card" content="summary_large_image" />',
             '    <meta name="twitter:site" content="@1nc0gn30" />',
             '    <meta name="twitter:creator" content="@1nc0gn30" />',
