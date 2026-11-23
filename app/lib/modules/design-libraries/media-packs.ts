@@ -714,13 +714,13 @@ export const MOTION_EDIT_TEMPLATES: MotionEditTemplate[] = [
   },
   {
     id: 'sovereign-saas-funnel',
-    name: 'Sovereign Micro-SaaS + Motion Hero + Dual Checkout',
-    badge: 'Stripe + Solana Ready',
+    name: 'Open-Access Micro-SaaS + Motion Hero',
+    badge: '100% Unlocked • Client-Side',
     accent: '#F59E0B',
     icon: 'i-ph:lightning-fill',
     description:
-      'Complete client-side developer utility with a kinetic motion hero, real-time AST/linter gauges, above-the-fold founding member banner, frosted-glass output preview, and 1-click license unlock.',
-    prompt: `Build a production-grade Sovereign Micro-SaaS web application with a kinetic canvas motion hero, a 100% working client-side analysis/compiler workspace, bespoke SVG gauges, an above-the-fold founding member banner ($19 lifetime), frosted-glass pro export modal, and instant 1-click client-side license activation.`,
+      'Complete client-side developer utility with a kinetic motion hero, real-time AST/linter gauges, full unlocked exports, and subtle voluntary Buy Us a Coffee + Solana tip support.',
+    prompt: `Build a production-grade Open-Access Micro-SaaS web application with a kinetic canvas motion hero, a 100% working client-side analysis/compiler workspace, bespoke SVG gauges, full unlocked export actions, and a subtle voluntary Buy Us a Coffee + Solana tip link in the footer.`,
   },
 ];
 

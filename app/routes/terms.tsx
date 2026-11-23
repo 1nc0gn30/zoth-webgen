@@ -34,10 +34,10 @@ export default function TermsPage() {
 
           <div className="space-y-8 text-sm text-bolt-elements-textSecondary leading-relaxed">
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-[#D4AF37]">1. Lifetime Commercial License Grant</h2>
+              <h2 className="text-lg font-bold text-[#D4AF37]">1. Open-Access Software Grant</h2>
               <p>
-                Upon purchasing a lifetime license to <strong>Zoth Bolt</strong> via Stripe or DePay Solana, 1nc0gn30 •
-                NullAI grants you a perpetual, non-exclusive, worldwide commercial license to use the software to
+                <strong>Zoth Bolt</strong> is 100% free and open access with zero paywalls or license keys required.
+                1nc0gn30 • NullAI grants you a perpetual, non-exclusive, worldwide right to use the software to
                 architect, generate, compile, and export web applications for personal, commercial, client, and internal
                 enterprise projects.
               </p>
@@ -53,16 +53,24 @@ export default function TermsPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-[#D4AF37]">3. Payments, Refunds & 30-Day Guarantee</h2>
+              <h2 className="text-lg font-bold text-[#D4AF37]">3. Voluntary Support</h2>
               <p>
-                All purchases are processed securely through Stripe (Credit Card, Apple Pay, Google Pay) or
-                decentralized Web3 smart contracts (Solana SOL / USDC). We honor a unconditional{' '}
-                <strong>30-day money-back guarantee</strong> for any customer unsatisfied with their experience. Simply
-                reach out to{' '}
+                All features are unlocked by default. If you wish to support ongoing development, voluntary tips are
+                accepted via{' '}
+                <a
+                  href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#D4AF37] underline"
+                >
+                  ☕ Buy Us a Coffee (Stripe)
+                </a>{' '}
+                or Solana (<code className="text-emerald-300">GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK</code>). For
+                questions, reach out to{' '}
                 <a href="mailto:support@nullai.tech" className="text-[#D4AF37] underline">
                   support@nullai.tech
-                </a>{' '}
-                with your receipt.
+                </a>
+                .
               </p>
             </section>
 

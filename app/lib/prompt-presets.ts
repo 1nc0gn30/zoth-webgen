@@ -235,16 +235,16 @@ export const PROMPT_PRESETS: PromptPreset[] = [
   },
   {
     id: 'com-stripe-ui',
-    label: 'Stripe checkout UI',
+    label: 'Buy Us a Coffee UI',
     group: 'commerce',
     prompt:
-      'Checkout UI only: price the user named, Stripe-styled pay button. Do not invent a second price or a founding banner.',
+      'Voluntary support UI only: a clean Buy Us a Coffee Stripe link in the header or footer. Keep every feature 100% unlocked.',
   },
   {
     id: 'com-solana',
     label: 'Solana Tip UI',
     group: 'commerce',
-    prompt: 'Add a Solana Tip-styled pay control next to the card button only if a price was asked.',
+    prompt: 'Add a subtle Solana Tip copy button next to the voluntary Buy Us a Coffee link.',
   },
   {
     id: 'com-pricing',
@@ -325,9 +325,10 @@ export const PROMPT_PRESETS: PromptPreset[] = [
   },
   {
     id: 'zoth-no-paywall',
-    label: 'No fake paywall',
+    label: '100% Open Access',
     group: 'zoth',
-    prompt: 'Do not add Unlock Pro, $19 lifetime, or SOL paywall chrome. This foundry is not a paid bolt clone.',
+    prompt:
+      'Keep all tools 100% open-access with zero paywall chrome, zero blurred output locks, and optional Buy Us a Coffee + Solana tip support.',
   },
   {
     id: 'feat-llms-txt',

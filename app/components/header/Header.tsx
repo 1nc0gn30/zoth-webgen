@@ -9,17 +9,28 @@ import { SoulMemoryPanel } from '~/components/zoth/SoulMemoryPanel';
 import { ZothBridgeDock } from '~/components/zoth/ZothBridgeDock';
 import { ChatDescription } from '~/lib/persistence/ChatDescription.client';
 import { chatStore } from '~/lib/stores/chat';
-import { isProLicensedStore } from '~/lib/stores/license';
 import { soulPanelOpenAtom } from '~/lib/stores/soul';
 import { isAIStudioOpenAtom, pendingPromptAppendAtom } from '~/lib/stores/studioStore';
 import { classNames } from '~/utils/classNames';
 
+const COFFEE_STRIPE_URL = 'https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X';
+const SOLANA_TIP_ADDRESS = 'GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK';
+
 export function Header() {
   const chat = useStore(chatStore);
-  const isLicensed = useStore(isProLicensedStore);
   const isAIStudioOpen = useStore(isAIStudioOpenAtom);
   const [isAgyTerminalOpen, setIsAgyTerminalOpen] = useState(false);
   const [isAssetVaultOpen, setIsAssetVaultOpen] = useState(false);
+  const [solCopied, setSolCopied] = useState(false);
+
+  const handleCopySolanaTip = () => {
+    if (typeof window !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(SOLANA_TIP_ADDRESS).then(() => {
+        setSolCopied(true);
+        setTimeout(() => setSolCopied(false), 2000);
+      });
+    }
+  };
 
   return (
     <header
@@ -104,16 +115,26 @@ export function Header() {
           <span>AGY</span>
         </button>
 
-        <ClientOnly>
-          {() =>
-            isLicensed ? (
-              <span className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 text-xs font-mono font-bold tracking-wider shrink-0">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                PRO
-              </span>
-            ) : null
-          }
-        </ClientOnly>
+        <a
+          href={COFFEE_STRIPE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 text-[#F5E6AB] text-xs font-mono font-medium transition-all shrink-0"
+          title="100% free & open access — support development with a voluntary coffee"
+        >
+          <span>☕</span>
+          <span>Buy Us a Coffee</span>
+        </a>
+
+        <button
+          type="button"
+          onClick={handleCopySolanaTip}
+          className="hidden 2xl:inline-flex items-center gap-1 px-2 py-1 rounded-full border border-emerald-500/35 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-xs font-mono font-medium transition-all cursor-pointer shrink-0"
+          title={`Copy voluntary Solana tip address: ${SOLANA_TIP_ADDRESS}`}
+        >
+          <span>◎</span>
+          <span>{solCopied ? 'Copied SOL' : 'SOL Tip'}</span>
+        </button>
 
         {chat.started && (
           <ClientOnly>

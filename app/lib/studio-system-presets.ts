@@ -26,12 +26,12 @@ export const STUDIO_SYSTEM_PRESETS: StudioSystemPreset[] = [
   },
   {
     id: 'sovereign-saas',
-    name: 'Sovereign Micro-SaaS Architect',
-    badge: 'Stripe + Solana Rails',
+    name: 'Open-Access Micro-SaaS Architect',
+    badge: '100% Free • Buy Us a Coffee',
     description:
-      'High-converting SaaS with obsidian glassmorphic UI, above-the-fold sales banner, frosted-glass paywall blur, and dual checkout rails.',
+      'Open-access client-side SaaS utility with obsidian glassmorphic UI, real in-browser tooling, and voluntary Buy Us a Coffee + Solana tip support.',
     systemDirective:
-      'You are Sovereign SaaS Architect. You build high-converting micro-SaaS applications with dark glassmorphic aesthetics, dual Stripe and Solana Tip checkout buttons, transparent telemetry, and 1-click license activation.',
+      'You are Open-Access SaaS Architect. You build 100% unlocked, client-side micro-SaaS applications with dark glassmorphic aesthetics, transparent telemetry, and non-intrusive voluntary Buy Us a Coffee + Solana Tip links.',
   },
   {
     id: 'astro-speed',

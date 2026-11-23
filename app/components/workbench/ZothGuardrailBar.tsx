@@ -64,9 +64,9 @@ export const ZothGuardrailBar: React.FC = () => {
         pass: /1nc0gn30 • NullAI|1nc0gn30|NullAI/i.test(combined),
       },
       {
-        id: 'MONETIZATION',
-        label: 'Dual-Rail Stripe + Solana Tip & ?licensed=true',
-        pass: /Stripe|Solana|DePay|licensed/i.test(combined),
+        id: 'SUPPORT',
+        label: 'Open-Access Voluntary Support (Buy Us a Coffee + Solana Tip)',
+        pass: /buy\.stripe\.com|GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK|Buy Us a Coffee|Solana/i.test(combined),
       },
     ];
 
@@ -145,7 +145,7 @@ Sitemap: https://zoth.nullai.tech/sitemap.xml
                 name: 'Zoth Bolt Sovereign Application',
                 applicationCategory: 'DeveloperApplication',
                 operatingSystem: 'All',
-                offers: { '@type': 'Offer', price: '19.00', priceCurrency: 'USD' },
+                offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
                 creator: { '@type': 'Organization', name: '1nc0gn30 • NullAI', url: 'https://nullai.tech' },
               },
               {
@@ -161,10 +161,10 @@ Sitemap: https://zoth.nullai.tech/sitemap.xml
                   },
                   {
                     '@type': 'Question',
-                    name: 'What payment and licensing options are supported?',
+                    name: 'Is this application free and open access?',
                     acceptedAnswer: {
                       '@type': 'Answer',
-                      text: 'Supports Stripe and Solana Tip with instant ?licensed=true client-side activation.',
+                      text: 'Yes, 100% free and open access with zero paywalls. Voluntary support is accepted via Buy Us a Coffee (Stripe) or Solana tip.',
                     },
                   },
                 ],
@@ -178,11 +178,14 @@ Sitemap: https://zoth.nullai.tech/sitemap.xml
           html = html.replace(/<\/head>/i, `${headExtras.join('\n')}\n  </head>`);
         }
 
-        if (!/1nc0gn30 • NullAI|1nc0gn30/i.test(html) || !/Stripe|Solana|DePay|licensed/i.test(html)) {
+        if (
+          !/1nc0gn30 • NullAI|1nc0gn30/i.test(html) ||
+          !/buy\.stripe\.com|GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK|Buy Us a Coffee|Solana/i.test(html)
+        ) {
           const footerBlock = `
-  <!-- Sovereign Attribution & Support Architecture -->
+  <!-- Open-Access Attribution & Voluntary Support -->
   <footer style="padding:12px 20px;text-align:center;font-family:monospace;font-size:12px;color:#94A3B8;background:#08080B;border-top:1px solid rgba(212,175,55,0.25);">
-    <span>✦ 100% Free &amp; Open Access • <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener" style="color:#D4AF37;">☕ Buy Us a Coffee</a></span> •
+    <span>✦ 100% Free &amp; Open Access • <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" style="color:#D4AF37;">☕ Buy Us a Coffee</a> • <a href="solana:GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK" style="color:#14F195;">◎ Solana Tip</a></span> •
     <span>Engineered by <a href="https://github.com/1nc0gn30" style="color:#D4AF37;">1nc0gn30 (@1nc0gn30)</a> • <a href="https://nullai.tech" style="color:#38BDF8;">NullAI Platform</a></span>
   </footer>`;
           html = html.replace(/<\/body>/i, `${footerBlock}\n</body>`);
@@ -200,7 +203,7 @@ Sitemap: https://zoth.nullai.tech/sitemap.xml
       }
 
       toast.success(
-        '🛡️ Auto-Healed Workspace: Injected Schema.org @graph, OpenGraph, robots.txt, netlify.toml & Sovereign Funnel!',
+        '🛡️ Auto-Healed Workspace: Injected Schema.org @graph, OpenGraph, robots.txt, netlify.toml & Open-Access Support Footer!',
       );
     } catch {
       toast.info('Generated files ready for Sovereign Guardrail injection.');

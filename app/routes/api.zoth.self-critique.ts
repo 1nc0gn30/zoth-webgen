@@ -49,13 +49,20 @@ export function runDeterministicCritique(html: string) {
       fixDescription: 'Verify interactive buttons, inputs, and live DOM state updates.',
     },
     {
-      id: 'aeo-funnel',
+      id: 'aeo-support',
       category: 'AEO & Conversion',
-      label: 'Schema.org @graph JSON-LD + Sovereign Conversion Funnel',
-      passed: /application\/ld\+json/i.test(html) && /Stripe|Solana|DePay|licensed/i.test(html),
-      score: /application\/ld\+json/i.test(html) && /Stripe|Solana|DePay|licensed/i.test(html) ? 20 : 10,
+      label: 'Schema.org @graph JSON-LD + Open-Access Support Footer',
+      passed:
+        /application\/ld\+json/i.test(html) &&
+        /buy\.stripe\.com|GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK|Buy Us a Coffee|Solana/i.test(html),
+      score:
+        /application\/ld\+json/i.test(html) &&
+        /buy\.stripe\.com|GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK|Buy Us a Coffee|Solana/i.test(html)
+          ? 20
+          : 10,
       maxScore: 20,
-      fixDescription: 'Inject Schema.org @graph (WebApplication + FAQPage) and Dual-Rail conversion bar.',
+      fixDescription:
+        'Inject Schema.org @graph (WebApplication + FAQPage) and voluntary Buy Us a Coffee + Solana Tip footer.',
     },
   ];
 

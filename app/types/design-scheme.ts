@@ -249,14 +249,13 @@ export const STUDIO_PRESETS: StudioPreset[] = [
   {
     id: 'cyberpunk-solana',
     name: 'Cyberpunk Solana Tip',
-    description:
-      'Vite React 19 + Aceternity UI + Three.js + Frosted Glass Paywall + Unbounded / DM Sans + Cyber Emerald',
+    description: 'Vite React 19 + Aceternity UI + Three.js + Frosted Glass Cards + Unbounded / DM Sans + Cyber Emerald',
     scheme: {
       framework: 'vite-react',
       uiLibrary: 'aceternity-ui',
       animationLibrary: 'threejs',
       typographyPairing: 'unbounded-dm-sans',
-      commodities: ['frosted-glass-paywall', 'dual-checkout-box', 'neon-cyber-glow'],
+      commodities: ['frosted-glass-card', 'voluntary-support-bar', 'neon-cyber-glow'],
       palette: curatedPaletteMaps['cyber-emerald-solana'],
       features: ['rounded', 'frosted-glass', 'gradient'],
     },

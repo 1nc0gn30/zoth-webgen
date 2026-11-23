@@ -1807,13 +1807,13 @@ export const COMMODITIES_AND_EFFECTS: CatalogItem[] = [
     badge: 'Ambient Luxury',
   },
   {
-    id: 'frosted-glass-paywall',
-    name: 'Frosted Glass Paywall Blur',
+    id: 'frosted-glass-card',
+    name: 'Frosted Glass Surface Card',
     category: 'commodity',
     description:
-      'Tactile backdrop-filter: blur(8px) paywall blur with high-contrast glowing Lock Overlay Card and dual checkout rails.',
-    tags: ['paywall', 'blur', 'monetization', 'conversion'],
-    badge: 'Monetization Invariant',
+      'Tactile backdrop-filter: blur(8px) obsidian glass panel with high-contrast hairline border and ambient edge highlight.',
+    tags: ['frosted-glass', 'blur', 'surface', 'card'],
+    badge: 'Glass Surface',
   },
   {
     id: 'shimmer-gold-text',
@@ -2049,21 +2049,13 @@ export const COMMODITIES_AND_EFFECTS: CatalogItem[] = [
     tags: ['dynamic-island', 'pill', 'fluid-morph', 'apple'],
   },
   {
-    id: 'dual-checkout-box',
-    name: 'Dual Checkout Conversion Rail (Stripe + Solana)',
+    id: 'voluntary-support-bar',
+    name: 'Voluntary Support Bar (Buy Us a Coffee + Solana Tip)',
     category: 'commodity',
     description:
-      'Side-by-side high-conversion payment widget with instant credit card checkout + 1-click Solana crypto pay.',
-    tags: ['checkout', 'stripe', 'solana', 'crypto', 'conversion'],
-    badge: 'Conversion Engine',
-  },
-  {
-    id: 'founding-urgency-banner',
-    name: 'Founding Member Urgency Banner',
-    category: 'commodity',
-    description:
-      'Top glass bar with live seat counter, discount strikethrough ($19 vs $79), and pulsing live status badge.',
-    tags: ['urgency', 'banner', 'founding-members', 'sales'],
+      'Clean, non-intrusive open-access support strip with a Buy Us a Coffee Stripe link and 1-click Solana tip address copy.',
+    tags: ['support', 'stripe', 'solana', 'open-access', 'coffee'],
+    badge: 'Open-Access Support',
   },
   {
     id: 'interactive-price-slider',
@@ -2272,40 +2264,16 @@ export const COMMODITIES_AND_EFFECTS: CatalogItem[] = [
     samplePromptSnippet: 'Animate heading text with rapid random character cycling resolving from left to right.',
   },
   {
-    id: 'dual-cash-register-rails',
-    name: 'Dual Cash Register Rails (Stripe + Solana)',
+    id: 'open-access-support-rails',
+    name: 'Open-Access Support Rails (Buy Us a Coffee + Solana Tip)',
     category: 'commodity',
     description:
-      'High-converting twin checkout buttons featuring instant Stripe card checkout and DePay Solana web3 wallet checkout.',
-    tags: ['monetization', 'stripe', 'solana', 'checkout', 'depay', 'sovereign'],
-    badge: 'High-Converting Rails',
-    bestFor: 'Sovereign micro-SaaS, digital product paywalls, founding member lifetime passes',
+      'Non-intrusive voluntary support buttons featuring a Buy Us a Coffee Stripe link and 1-click Solana tip copy for 100% free tools.',
+    tags: ['support', 'stripe', 'solana', 'coffee', 'open-access'],
+    badge: 'Open-Access Rails',
+    bestFor: 'Open-access developer utilities, client-side tools, and community projects',
     samplePromptSnippet:
-      'Render twin checkout buttons: Credit Card / Apple Pay (Stripe) and Solana USDC / SOL (DePay) with instant client activation.',
-  },
-  {
-    id: 'founding-countdown-gauge',
-    name: 'Urgent Founding Member Countdown Gauge',
-    category: 'commodity',
-    description:
-      'Visual scarcity meter displaying remaining lifetime spots (e.g. 14 / 100 claimed) with real-time progress bar and price anchor.',
-    tags: ['scarcity', 'countdown', 'pricing', 'conversion', 'meter'],
-    badge: 'Conversion Scarcity',
-    bestFor: 'Early access banners, founding member pricing sections, and launch waitlists',
-    samplePromptSnippet:
-      'Feature an urgent founding member badge showing strikethrough regular price ($79) vs $19 founding rate with 14 spots left.',
-  },
-  {
-    id: 'frosted-paywall-gate',
-    name: 'Frosted Glass Output Paywall Gate',
-    category: 'commodity',
-    description:
-      'Resulting advanced code, diagrams, or export outputs blurred with backdrop-filter: blur(8px) and centered glowing lock CTA.',
-    tags: ['paywall', 'frosted-glass', 'blur', 'gate', 'conversion'],
-    badge: 'Paywall Gate',
-    bestFor: 'Freemium dev tools, code generators, resume builders, and premium analytics',
-    samplePromptSnippet:
-      'Lock resulting advanced code output behind a frosted glass blur overlay with 1-click license unlock and checkout triggers.',
+      'Render clean voluntary support controls in the footer: Buy Us a Coffee (Stripe) and Solana Tip copy button, keeping all app features 100% unlocked.',
   },
 ];
 
