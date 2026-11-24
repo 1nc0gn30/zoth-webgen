@@ -4,6 +4,7 @@ import { ClientOnly } from 'remix-utils/client-only';
 import { HeaderActionButtons } from './HeaderActionButtons.client';
 import { AssetVaultModal } from '~/components/chat/AssetVaultModal';
 import { AIStudioModal } from '~/components/studio/AIStudioModal';
+import { LocalBusinessFactoryModal } from '~/components/studio/LocalBusinessFactoryModal';
 import { AgyTerminalModal } from '~/components/terminal/AgyTerminalModal';
 import { SoulMemoryPanel } from '~/components/zoth/SoulMemoryPanel';
 import { ZothBridgeDock } from '~/components/zoth/ZothBridgeDock';
@@ -21,6 +22,7 @@ export function Header() {
   const isAIStudioOpen = useStore(isAIStudioOpenAtom);
   const [isAgyTerminalOpen, setIsAgyTerminalOpen] = useState(false);
   const [isAssetVaultOpen, setIsAssetVaultOpen] = useState(false);
+  const [isLocalBizOpen, setIsLocalBizOpen] = useState(false);
   const [solCopied, setSolCopied] = useState(false);
 
   const handleCopySolanaTip = () => {
@@ -70,6 +72,16 @@ export function Header() {
 
       {/* Header Action Buttons & Status */}
       <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          type="button"
+          onClick={() => setIsLocalBizOpen(true)}
+          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full border border-emerald-400/50 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 text-xs font-mono font-bold transition-all cursor-pointer shrink-0"
+          title="One-Shot Local Business Netlify Site Factory"
+        >
+          <span className="i-ph:rocket-launch-fill text-sm text-emerald-300" />
+          <span className="hidden sm:inline">Local Biz 1-Shot</span>
+        </button>
+
         <button
           type="button"
           onClick={() => setIsAssetVaultOpen(true)}
@@ -156,6 +168,11 @@ export function Header() {
               isOpen={isAssetVaultOpen}
               onClose={() => setIsAssetVaultOpen(false)}
               onInjectPrompt={(snippet) => pendingPromptAppendAtom.set(snippet)}
+            />
+            <LocalBusinessFactoryModal
+              isOpen={isLocalBizOpen}
+              onClose={() => setIsLocalBizOpen(false)}
+              onSendToWorkbench={(snippet) => pendingPromptAppendAtom.set(snippet)}
             />
             <SoulMemoryPanel />
           </>
