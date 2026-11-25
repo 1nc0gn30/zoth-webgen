@@ -40,8 +40,10 @@ export function LocalBusinessFactoryModal({ isOpen, onClose, onSendToWorkbench }
   const [zip, setZip] = useState('23451');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
+  const [neighborhoods, setNeighborhoods] = useState('');
+  const [heroImageUrl, setHeroImageUrl] = useState('');
   const [servicesText, setServicesText] = useState('');
-  const [previewMode, setPreviewMode] = useState<'desktop' | 'mobile'>('desktop');
+  const [previewMode, setPreviewMode] = useState<'desktop' | 'mobile' | 'flyer'>('desktop');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<GeneratedResult | null>(null);
@@ -97,6 +99,11 @@ export function LocalBusinessFactoryModal({ isOpen, onClose, onSendToWorkbench }
           zip,
           phone,
           email,
+          neighborhoods: neighborhoods
+            .split(',')
+            .map((n) => n.trim())
+            .filter(Boolean),
+          heroImageUrl: heroImageUrl.trim() || undefined,
           services: parseServices(),
           deployToNetlify,
           netlifyToken: netlify?.token || undefined,
@@ -152,7 +159,8 @@ export function LocalBusinessFactoryModal({ isOpen, onClose, onSendToWorkbench }
           <button
             type="button"
             onClick={onClose}
-            className="px-2.5 py-1 rounded-lg border border-white/15 hover:bg-white/10 text-xs font-mono cursor-pointer"
+            style={{ backgroundColor: 'rgba(255,255,255,0.1)', color: '#F4F1EA' }}
+            className="px-3 py-1.5 rounded-lg border border-white/20 hover:bg-white/20 text-xs font-mono cursor-pointer"
           >
             Close ✕
           </button>
@@ -332,6 +340,33 @@ export function LocalBusinessFactoryModal({ isOpen, onClose, onSendToWorkbench }
               </div>
             </div>
 
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-[#A6A29A] mb-1">
+                  Neighborhoods (comma-sep)
+                </label>
+                <input
+                  type="text"
+                  value={neighborhoods}
+                  onChange={(e) => setNeighborhoods(e.target.value)}
+                  placeholder="Town Center, Great Neck, Hilltop"
+                  className="w-full px-2.5 py-1.5 rounded-lg bg-[#090B10] border border-white/15 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-[#A6A29A] mb-1">
+                  Hero Photo URL (optional)
+                </label>
+                <input
+                  type="url"
+                  value={heroImageUrl}
+                  onChange={(e) => setHeroImageUrl(e.target.value)}
+                  placeholder="https://…/hero.jpg"
+                  className="w-full px-2.5 py-1.5 rounded-lg bg-[#090B10] border border-white/15 text-xs"
+                />
+              </div>
+            </div>
+
             <div>
               <label className="block text-[11px] font-mono uppercase tracking-wider text-[#A6A29A] mb-1">
                 Custom Services (Optional — one per line: Name | Price | Summary)
@@ -431,6 +466,15 @@ export function LocalBusinessFactoryModal({ isOpen, onClose, onSendToWorkbench }
                 >
                   Mobile 390px
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setPreviewMode('flyer')}
+                  className={`px-2.5 py-1 rounded text-xs font-mono cursor-pointer ${
+                    previewMode === 'flyer' ? 'bg-[#D4AF37] text-black font-bold' : 'bg-white/10 text-white/75'
+                  }`}
+                >
+                  Print Flyer
+                </button>
               </div>
             </div>
 
@@ -438,7 +482,11 @@ export function LocalBusinessFactoryModal({ isOpen, onClose, onSendToWorkbench }
               <div className="flex-1 flex justify-center overflow-hidden rounded-xl border border-white/15 bg-white">
                 <iframe
                   title={`${companyName || 'Local Business'} Preview`}
-                  srcDoc={result.previewHtml}
+                  srcDoc={
+                    previewMode === 'flyer' && result.files['flyer.html']
+                      ? result.files['flyer.html']
+                      : result.previewHtml
+                  }
                   sandbox="allow-scripts allow-forms"
                   style={{ width: previewMode === 'mobile' ? '390px' : '100%', height: '100%', minHeight: '480px' }}
                   className="border-0 bg-white transition-all"
@@ -449,9 +497,10 @@ export function LocalBusinessFactoryModal({ isOpen, onClose, onSendToWorkbench }
                 <div className="text-3xl mb-3">⚡</div>
                 <p className="text-sm font-medium text-[#F4F1EA] mb-1">One-Shot Local Business Netlify Generator</p>
                 <p className="text-xs max-w-md">
-                  Enter a company name, tagline, and brand colors on the left. Zoth Bolt synthesizes a complete 9-file
-                  Netlify bundle (editorial CSS, interactive quote builder, Schema.org LocalBusiness + FAQPage,
-                  llms.txt, robots.txt, sitemap.xml, and security headers) ready for instant preview or live deploy.
+                  Enter a company name, tagline, and brand colors on the left. Zoth Bolt synthesizes a complete 10-file
+                  Netlify bundle (editorial CSS, dark/light toggle, interactive quote builder, printable QR flyer,
+                  Schema.org LocalBusiness + FAQPage, llms.txt, robots.txt, sitemap.xml, and security headers) ready for
+                  instant preview or live deploy.
                 </p>
               </div>
             )}

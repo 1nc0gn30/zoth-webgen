@@ -31,6 +31,9 @@ export interface LocalBusinessSpec {
   hours?: string;
   domain?: string;
   ctaLabel?: string;
+  heroImageUrl?: string;
+  neighborhoods?: string[];
+  guarantee?: string;
   services?: ServiceItem[];
 }
 
@@ -55,6 +58,9 @@ export interface NormalizedBusinessSpec {
   domain: string;
   canonicalUrl: string;
   ctaLabel: string;
+  heroImageUrl: string;
+  neighborhoods: string[];
+  guarantee: string;
   displayFont: string;
   bodyFont: string;
   googleFontsHref: string;
@@ -598,6 +604,26 @@ export function normalizeLocalBusinessSpec(input: LocalBusinessSpec): Normalized
   const email = (input.email || '').trim() || `hello@${domain.includes('.netlify.app') ? `${slug}.com` : domain}`;
   const hours = (input.hours || '').trim() || preset.defaultHours;
   const ctaLabel = (input.ctaLabel || '').trim() || preset.ctaLabel;
+  const heroImageUrl = (input.heroImageUrl || '').trim();
+
+  const guarantee =
+    (input.guarantee || '').trim() ||
+    '100% transparent upfront quote, local insured specialists, and satisfaction guaranteed.';
+  const rawNeighborhoods = Array.isArray(input.neighborhoods)
+    ? input.neighborhoods.map((n) => String(n || '').trim()).filter(Boolean)
+    : typeof input.neighborhoods === 'string'
+      ? String(input.neighborhoods)
+          .split(',')
+          .map((n) => n.trim())
+          .filter(Boolean)
+      : [];
+
+  const cityStem = city.split(',')[0]?.trim() || 'Local Area';
+
+  const neighborhoods =
+    rawNeighborhoods.length > 0
+      ? rawNeighborhoods.slice(0, 8)
+      : [cityStem, `ZIP ${zip}`, 'Town Center', 'Surrounding Neighborhoods'];
 
   const services =
     Array.isArray(input.services) && input.services.length > 0
@@ -632,6 +658,9 @@ export function normalizeLocalBusinessSpec(input: LocalBusinessSpec): Normalized
     domain,
     canonicalUrl,
     ctaLabel,
+    heroImageUrl,
+    neighborhoods,
+    guarantee,
     displayFont: preset.displayFont,
     bodyFont: preset.bodyFont,
     googleFontsHref: preset.googleFontsHref,
@@ -702,6 +731,80 @@ function buildStylesCss(spec: NormalizedBusinessSpec): string {
   --font-display: ${spec.displayFont};
   --font-body: ${spec.bodyFont};
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+[data-mode="dark"] {
+  --bg-page: #0B0D11;
+  --bg-surface: #13161E;
+  --bg-muted: #1A1F2A;
+  --ink-primary: #F5F2EB;
+  --ink-secondary: #B3AEA4;
+  --border-hairline: rgba(255,255,255,0.13);
+}
+
+[data-mode="light"] {
+  --bg-page: #FAF9F5;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F2EFE7;
+  --ink-primary: #16181A;
+  --ink-secondary: #4A4E54;
+  --border-hairline: rgba(22,24,26,0.12);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.process-step {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+  padding: 20px 22px;
+}
+.process-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--brand-accent);
+  letter-spacing: 0.14em;
+}
+.neighborhood-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.neighborhood-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+.hero-photo-frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border-hairline);
+}
+@media (max-width: 820px) {
+  .process-grid { grid-template-columns: 1fr; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -1090,7 +1193,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .site-nav { display: none; }
+  .site-nav, .header-cta { display: none; }
   .services-grid, .field-grid { grid-template-columns: 1fr; }
   .hero-actions .btn { width: 100%; }
 }
@@ -1236,6 +1339,29 @@ function buildAppJs(spec: NormalizedBusinessSpec): string {
     });
   });
 
+  const themeToggle = document.getElementById('themeToggle');
+  const THEME_KEY = 'zoth_biz_mode_${spec.slug}';
+  const defaultMode = ${JSON.stringify(spec.heroStyle === 'obsidian-noir' ? 'dark' : 'light')};
+  function applyMode(mode) {
+    document.documentElement.setAttribute('data-mode', mode);
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', mode === 'dark' ? 'true' : 'false');
+      themeToggle.title = mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+  }
+  try {
+    const savedMode = localStorage.getItem(THEME_KEY);
+    if (savedMode === 'dark' || savedMode === 'light') applyMode(savedMode);
+  } catch {}
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const curr = document.documentElement.getAttribute('data-mode') || defaultMode;
+      const next = curr === 'dark' ? 'light' : 'dark';
+      applyMode(next);
+      try { localStorage.setItem(THEME_KEY, next); } catch {}
+    });
+  }
+
   restoreDraft();
   computeQuote();
 })();
@@ -1338,8 +1464,8 @@ function buildIndexHtml(spec: NormalizedBusinessSpec): string {
   <title>${escapeHtml(spec.companyName)} | ${escapeHtml(spec.city)} ${escapeHtml(spec.categoryLabel)}</title>
   <meta name="description" content="${escapeHtml(spec.tagline)} Serving ${escapeHtml(spec.city)} (${escapeHtml(spec.zip)}).">
   <link rel="canonical" href="${escapeHtml(spec.canonicalUrl)}">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="LLMs.txt">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${escapeHtml(spec.companyName)} — ${escapeHtml(spec.city)}">
   <meta property="og:description" content="${escapeHtml(spec.tagline)}">
@@ -1352,7 +1478,7 @@ function buildIndexHtml(spec: NormalizedBusinessSpec): string {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="${spec.googleFontsHref}" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">${JSON.stringify(schemaGraph, null, 2)}</script>
 </head>
 <body>
@@ -1363,12 +1489,16 @@ function buildIndexHtml(spec: NormalizedBusinessSpec): string {
         <span>${escapeHtml(spec.companyName)}</span>
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#process">How It Works</a>
         <a href="#services">Services</a>
         <a href="#estimate">Instant Quote</a>
         <a href="#faq">FAQ</a>
         ${spec.phone ? `<a href="tel:${escapeHtml(telClean)}">${escapeHtml(spec.phone)}</a>` : ''}
       </nav>
-      <a class="header-cta" href="#estimate">${escapeHtml(spec.ctaLabel)} &rarr;</a>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light theme" title="Toggle theme">&#9681;</button>
+        <a class="header-cta" href="#estimate">${escapeHtml(spec.ctaLabel)} &rarr;</a>
+      </div>
     </div>
   </header>
 
@@ -1383,12 +1513,19 @@ function buildIndexHtml(spec: NormalizedBusinessSpec): string {
             <a class="btn btn-primary" href="#estimate">${escapeHtml(spec.ctaLabel)} &rarr;</a>
             ${spec.phone ? `<a class="btn btn-outline" href="tel:${escapeHtml(telClean)}">Call ${escapeHtml(spec.phone)}</a>` : `<a class="btn btn-outline" href="#services">View Services</a>`}
           </div>
+          <div class="neighborhood-pills" aria-label="Local service areas">
+            ${spec.neighborhoods.map((n) => `<span class="neighborhood-pill">${escapeHtml(n)}</span>`).join('')}
+          </div>
         </div>
         <aside class="hero-card" aria-label="Local service overview">
-          <div class="hero-card-banner">
+          ${
+            spec.heroImageUrl
+              ? `<img class="hero-photo-frame" src="${escapeHtml(spec.heroImageUrl)}" alt="${escapeHtml(spec.companyName)} featured work in ${escapeHtml(spec.city)}">`
+              : `<div class="hero-card-banner">
             <span style="font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;opacity:0.85">${escapeHtml(spec.categoryLabel)}</span>
-            <strong>Local, upfront, and booked in under 60 seconds.</strong>
-          </div>
+            <strong>${escapeHtml(spec.guarantee)}</strong>
+          </div>`
+          }
           <dl class="fact-ledger">
             <div><dt>Service Area</dt><dd>${escapeHtml(spec.city)}</dd></div>
             <div><dt>Hours</dt><dd>${escapeHtml(spec.hours)}</dd></div>
@@ -1396,6 +1533,35 @@ function buildIndexHtml(spec: NormalizedBusinessSpec): string {
             <div><dt>Due Today</dt><dd>$0 Estimate</dd></div>
           </dl>
         </aside>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Three Simple Steps</div>
+            <h2>How ${escapeHtml(spec.companyName)} Works</h2>
+          </div>
+          <a class="btn btn-outline" href="flyer.html">Printable QR Flyer &rarr;</a>
+        </div>
+        <div class="process-grid">
+          <div class="process-step">
+            <div class="process-num">01 &middot; ESTIMATE</div>
+            <h3 style="margin:8px 0 6px;">Pick Your Services</h3>
+            <p style="margin:0;color:var(--ink-secondary);font-size:0.93rem;">Use our live calculator below to see transparent upfront pricing with zero guesswork or card required.</p>
+          </div>
+          <div class="process-step">
+            <div class="process-num">02 &middot; CONFIRM</div>
+            <h3 style="margin:8px 0 6px;">Direct Local SMS</h3>
+            <p style="margin:0;color:var(--ink-secondary);font-size:0.93rem;">Tap Text Estimate to confirm your exact time window directly with our ${escapeHtml(spec.city)} team.</p>
+          </div>
+          <div class="process-step">
+            <div class="process-num">03 &middot; DELIVER</div>
+            <h3 style="margin:8px 0 6px;">On-Time Craft</h3>
+            <p style="margin:0;color:var(--ink-secondary);font-size:0.93rem;">${escapeHtml(spec.guarantee)}</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1491,12 +1657,13 @@ ${faqItems}
         <a href="https://nullai.tech" target="_blank" rel="noopener noreferrer">nullai.tech</a>
         <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">&#9749; Buy Us a Coffee</a>
         <a href="solana:GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK">SOL Tip</a>
-        <a href="/llms.txt">llms.txt</a>
-        <a href="/sitemap.xml">sitemap.xml</a>
+        <a href="flyer.html">Printable Flyer</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="sitemap.xml">sitemap.xml</a>
       </div>
     </div>
   </footer>
-  <script src="/app.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
 `;
@@ -1514,6 +1681,72 @@ export function buildBoltWorkbenchPrompt(spec: NormalizedBusinessSpec): string {
     `Services:\n${serviceLines}`,
     `Requirements: Keep an authentic bespoke editorial layout with zero generic templates, interactive in-browser quote estimator wired to tel:/sms:, valid LocalBusiness + OfferCatalog + FAQPage JSON-LD, robots.txt, sitemap.xml, llms.txt, netlify.toml security headers, and zero paywalls.`,
   ].join('\n\n');
+}
+
+function buildFlyerHtml(spec: NormalizedBusinessSpec): string {
+  const letters = escapeHtml(initialsOf(spec.companyName));
+
+  const svcRows = spec.services
+    .map(
+      (s) =>
+        `<tr><td style="padding:10px 0;border-bottom:1px solid #E5E0D5;"><strong>${escapeHtml(s.name)}</strong><br><span style="color:#555;font-size:13px;">${escapeHtml(s.summary)}</span></td><td style="padding:10px 0;border-bottom:1px solid #E5E0D5;text-align:right;font-weight:700;font-size:18px;color:${spec.primaryColor};white-space:nowrap;">$${s.price}</td></tr>`,
+    )
+    .join('');
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtml(spec.companyName)} — Printable Local Flyer</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; background: #EFECE5; font-family: system-ui, -apple-system, sans-serif; color: #16181A; }
+    .sheet { max-width: 760px; margin: 0 auto; background: #FFFFFF; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.12); border: 1px solid rgba(0,0,0,0.08); }
+    .banner { background: ${spec.primaryColor}; color: ${spec.primaryInk}; padding: 36px 36px 28px; border-bottom: 6px solid ${spec.accentColor}; }
+    .badge { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 12px; background: ${spec.accentColor}; color: ${spec.accentInk}; font-weight: 800; font-size: 18px; margin-bottom: 14px; }
+    .banner h1 { margin: 0 0 8px; font-size: 36px; line-height: 1.05; letter-spacing: -0.02em; }
+    .banner p { margin: 0; font-size: 16px; opacity: 0.92; max-width: 54ch; }
+    .content { padding: 30px 36px 34px; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0 22px; }
+    .cta-strip { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 14px; background: #FAF8F3; border: 1px solid #E5E0D5; }
+    .print-bar { max-width: 760px; margin: 0 auto 14px; display: flex; justify-content: space-between; align-items: center; }
+    .btn { padding: 10px 18px; border-radius: 999px; border: 0; background: ${spec.primaryColor}; color: ${spec.primaryInk}; font-weight: 600; cursor: pointer; text-decoration: none; font-size: 14px; }
+    @media print { body { background: #FFF; padding: 0; } .print-bar { display: none; } .sheet { box-shadow: none; border: 0; border-radius: 0; } }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <a class="btn" href="./">&larr; Back to Site</a>
+    <button type="button" class="btn" onclick="window.print()">Print / Save PDF Flyer</button>
+  </div>
+  <article class="sheet">
+    <header class="banner">
+      <div class="badge">${letters}</div>
+      <div style="font-family:monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:${spec.accentColor};margin-bottom:6px;">${escapeHtml(spec.city)} &middot; ${escapeHtml(spec.zip)}</div>
+      <h1>${escapeHtml(spec.companyName)}</h1>
+      <p>${escapeHtml(spec.tagline)}</p>
+    </header>
+    <div class="content">
+      <div style="font-family:monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:${spec.primaryColor};font-weight:700;">Straightforward Local Pricing</div>
+      <table>${svcRows}</table>
+      <div class="cta-strip">
+        <div>
+          <div style="font-size:12px;font-family:monospace;text-transform:uppercase;color:#666;">Book or Request $0 Estimate</div>
+          <div style="font-size:22px;font-weight:800;color:${spec.primaryColor};margin-top:4px;">${escapeHtml(spec.phone || spec.email)}</div>
+          <div style="font-size:14px;color:#444;margin-top:2px;">${escapeHtml(spec.canonicalUrl)} &middot; ${escapeHtml(spec.hours)}</div>
+        </div>
+        <div style="padding:10px 14px;border-radius:10px;background:${spec.primaryColor};color:${spec.primaryInk};font-family:monospace;font-size:12px;text-align:center;">
+          <strong>${escapeHtml(spec.domain)}</strong><br>Instant Quote Online
+        </div>
+      </div>
+      <p style="margin:16px 0 0;font-size:12px;color:#666;">Serving: ${escapeHtml(spec.neighborhoods.join(' · '))}</p>
+    </div>
+  </article>
+</body>
+</html>
+`;
 }
 
 export function generateLocalBusinessSite(input: LocalBusinessSpec): GeneratedSiteBundle {
@@ -1549,6 +1782,12 @@ Sitemap: ${spec.canonicalUrl}sitemap.xml
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>${spec.canonicalUrl}flyer.html</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
 `;
 
@@ -1559,10 +1798,11 @@ Sitemap: ${spec.canonicalUrl}sitemap.xml
 ## Canonical Business Info (NAP)
 - **Name:** ${spec.companyName}
 - **Category:** ${spec.categoryLabel}
-- **Service Area:** ${spec.city} (${spec.zip})
+- **Service Area:** ${spec.city} (${spec.zip}) — ${spec.neighborhoods.join(', ')}
 ${spec.phone ? `- **Phone:** ${spec.phone} (\`${spec.phoneE164}\`)\n` : ''}- **Email:** ${spec.email}
 - **Hours:** ${spec.hours}
 - **URL:** ${spec.canonicalUrl}
+- **Printable Flyer:** ${spec.canonicalUrl}flyer.html
 
 ## Services & Pricing
 ${spec.services.map((s) => `- **${s.name}:** $${s.price}${s.unit ? ` (${s.unit})` : ''} — ${s.summary}`).join('\n')}
@@ -1586,6 +1826,7 @@ ${spec.services.map((s) => `- **${s.name}:** $${s.price}${s.unit ? ` (${s.unit})
 
   const files: Record<string, string> = {
     'index.html': buildIndexHtml(spec),
+    'flyer.html': buildFlyerHtml(spec),
     'styles.css': buildStylesCss(spec),
     'app.js': buildAppJs(spec),
     'favicon.svg': buildFaviconSvg(spec),

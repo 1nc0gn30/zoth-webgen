@@ -189,8 +189,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
 
     // Inline preview document (self-contained CSS + JS so iframe srcDoc works cleanly)
     const previewHtml = bundle.files['index.html']
-      .replace('<link rel="stylesheet" href="/styles.css">', `<style>${bundle.files['styles.css']}</style>`)
-      .replace('<script src="/app.js" defer></script>', `<script>${bundle.files['app.js']}</script>`);
+      .replace(/<link rel="stylesheet" href="\/?styles\.css">/, `<style>${bundle.files['styles.css']}</style>`)
+      .replace(/<script src="\/?app\.js" defer><\/script>/, `<script>${bundle.files['app.js']}</script>`);
 
     let deployResult: any = null;
 
