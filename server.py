@@ -16,6 +16,29 @@ import urllib.parse
 START_TIME = time.time()
 PUBLIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'public')
 
+VERSION = "3.5.0"
+MAX_BODY_BYTES = 1024 * 1024  # 1 MiB cap, refused before reading.
+MAX_PROMPT_CHARS = 4000
+
+
+def _is_local_origin(origin):
+    """Loopback-only CORS echo (no wildcard anywhere)."""
+    if not origin:
+        return False
+    try:
+        host = urllib.parse.urlparse(origin).hostname or ""
+    except Exception:
+        return False
+    return host in ("127.0.0.1", "localhost", "[::1]", "::1") or host.endswith(".zoth")
+
+
+def _is_allowed_host(host_header):
+    """Host allowlist: loopback + .zoth mDNS only."""
+    if not host_header:
+        return False
+    host = host_header.split(":")[0].strip("[]").lower()
+    return host in ("127.0.0.1", "localhost", "::1") or host.endswith(".zoth")
+
 PROVIDERS = [
     {"id": "ZothLocal:zoth-bolt-instant", "group": "Zoth Local & CLI Agents", "name": "Zoth Bolt Instant Architect (Deterministic + Motion)", "status": "active"},
     {"id": "ZothLocal:agy-engine", "group": "Zoth Local & CLI Agents", "name": "Google Antigravity (AGY Local Coding Agent)", "status": "active"},
@@ -169,17 +192,51 @@ export function MotionHero({{ mode, title }}: {{ mode: string; title: string }})
 
 
 class ZothBoltHandler(SimpleHTTPRequestHandler):
+    # Neutral banner (no interpreter fingerprint).
+    server_version = "ZothBolt"
+    sys_version = ""
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=PUBLIC_DIR, **kwargs)
 
     def log_message(self, format, *args):
         pass
 
+    def _guard_host(self):
+        if _is_allowed_host(self.headers.get('Host')):
+            return True
+        self._send_json({"error": "forbidden"}, status=403)
+        return False
+
+    def _cors_headers(self):
+        origin = self.headers.get('Origin')
+        if _is_local_origin(origin):
+            self.send_header('Access-Control-Allow-Origin', origin)
+            self.send_header('Vary', 'Origin')
+
+    def _security_headers(self):
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('Referrer-Policy', 'no-referrer')
+
+    _hardened = False
+
+    def _mark_hardened(self):
+        self._hardened = True
+
+    def end_headers(self):
+        if not self._hardened:
+            self._security_headers()
+        self._hardened = False
+        super().end_headers()
+
     def _send_json(self, payload, status=200):
         body = json.dumps(payload, indent=2).encode('utf-8')
         self.send_response(status)
         self.send_header('Content-Type', 'application/json')
         self.send_header('Content-Length', str(len(body)))
+        self._cors_headers()
+        self._security_headers()
+        self._mark_hardened()
         self.end_headers()
         self.wfile.write(body)
 
@@ -187,12 +244,15 @@ class ZothBoltHandler(SimpleHTTPRequestHandler):
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
 
+        if not self._guard_host():
+            return
+
         if path in ('/health', '/api/health'):
             self._send_json({
                 "status": "healthy",
                 "service": "bolt.diy",
                 "tool": "Zoth Bolt",
-                "port": 5173,
+                "port": self.server.server_address[1],
                 "uptime_seconds": round(time.time() - START_TIME, 2),
                 "version": "3.5.0",
                 "providers_count": len(PROVIDERS),
@@ -220,30 +280,71 @@ class ZothBoltHandler(SimpleHTTPRequestHandler):
 
         return super().do_GET()
 
+    def do_OPTIONS(self):
+        if not self._guard_host():
+            return
+        self.send_response(204)
+        self._cors_headers()
+        self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+        self.send_header('Access-Control-Allow-Headers', 'Content-Type')
+        self.send_header('Content-Length', '0')
+        self._security_headers()
+        self._mark_hardened()
+        self.end_headers()
+
     def do_POST(self):
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
-        length = int(self.headers.get('Content-Length', 0))
-        raw = self.rfile.read(length).decode('utf-8') if length > 0 else '{}'
-        try:
-            data = json.loads(raw) if raw else {}
-        except Exception:
-            data = {}
 
-        if path == '/api/synthesize':
-            tpl_id = data.get('template', 'claude-15s-showreel')
-            prompt = data.get('prompt', 'Build a zero-egress sovereign web application with 60fps Braille shader hero.')
-            provider = data.get('provider', 'ZothLocal:zoth-bolt-instant')
-            self._send_json(synthesize_bundle(tpl_id, prompt, provider))
+        if not self._guard_host():
             return
 
-        self._send_json({"error": "Not found"}, status=404)
+        if path != '/api/synthesize':
+            self._send_json({"error": "not found"}, status=404)
+            return
 
-    def end_headers(self):
-        self.send_header('Access-Control-Allow-Origin', '*')
-        self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-        self.send_header('Access-Control-Allow-Headers', 'Content-Type')
-        super().end_headers()
+        # JSON only: wrong media type is 400, never an exception.
+        ctype = (self.headers.get('Content-Type') or '').split(';')[0].strip().lower()
+        if ctype != 'application/json':
+            self._send_json({"error": "content-type must be application/json"}, status=400)
+            return
+
+        # 1 MiB cap refused before reading (DoS guard).
+        try:
+            length = int(self.headers.get('Content-Length') or 0)
+        except (ValueError, TypeError):
+            length = 0
+        if length <= 0:
+            self._send_json({"error": "empty body"}, status=400)
+            return
+        if length > MAX_BODY_BYTES:
+            self._send_json({"error": "body too large"}, status=413)
+            return
+        try:
+            raw = self.rfile.read(length)
+            data = json.loads(raw.decode('utf-8'))
+        except Exception:
+            self._send_json({"error": "malformed json"}, status=400)
+            return
+        if not isinstance(data, dict):
+            self._send_json({"error": "malformed json"}, status=400)
+            return
+
+        # Enum + shape validation: unknown ids are 400, never silent fallbacks.
+        tpl_id = data.get('template', 'claude-15s-showreel')
+        prompt = data.get('prompt', 'Build a zero-egress sovereign web application with 60fps Braille shader hero.')
+        provider = data.get('provider', 'ZothLocal:zoth-bolt-instant')
+        if not any(t['id'] == tpl_id for t in TEMPLATES):
+            self._send_json({"error": "unknown template"}, status=400)
+            return
+        if not any(p['id'] == provider for p in PROVIDERS):
+            self._send_json({"error": "unknown provider"}, status=400)
+            return
+        if not isinstance(prompt, str) or not 1 <= len(prompt) <= MAX_PROMPT_CHARS:
+            self._send_json({"error": "prompt must be 1-4000 characters"}, status=400)
+            return
+
+        self._send_json(synthesize_bundle(tpl_id, prompt, provider))
 
 
 def main():
