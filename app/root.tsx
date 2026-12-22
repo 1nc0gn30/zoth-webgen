@@ -50,15 +50,16 @@ const schemaJsonLd = {
     {
       '@type': 'WebApplication',
       name: 'Zoth Bolt — Full-Stack AI & Motion Architect',
-      url: 'https://webgen.nullai.tech/',
+      url: 'https://zoth.tech/tools/zoth-webgen',
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'All',
       description:
         'Universal AI in-browser full-stack application & motion edit architect with 200k+ SVG/pixel-art icons and MCP asset bridges by 1nc0gn30 • NullAI.',
       creator: {
         '@type': 'Organization',
-        name: '1nc0gn30 • NullAI',
+        name: '1nc0gn30 • NullAI (nullai.sns)',
         url: 'https://nullai.tech',
+        sameAs: ['https://nullai.sns'],
       },
     },
     {
@@ -95,7 +96,7 @@ export const Head = createHead(() => (
       content="Where Sovereign Software Begins: Autonomous full-stack application architect & WebContainer engine by 1nc0gn30 • NullAI."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://webgen.nullai.tech/" />
+    <meta property="og:url" content="https://zoth.tech/tools/zoth-webgen" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@1nc0gn30" />
     <meta name="twitter:creator" content="@1nc0gn30" />
