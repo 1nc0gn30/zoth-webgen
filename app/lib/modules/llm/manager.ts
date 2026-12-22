@@ -40,6 +40,7 @@ const ENABLED_PROVIDERS = new Set([
   'Z.ai',
   'ZothLocal',
   'AntigravityGateway',
+  'MuseCode',
 ]);
 
 export class LLMManager {

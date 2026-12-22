@@ -74,10 +74,10 @@ export function useMessageParser() {
         continue;
       }
 
-      const newParsedContent = messageParser.parse(message.id, extractTextContent(message));
+      const newParsedContent = messageParser.parse(message.id, extractTextContent(message), isLoading);
       setParsedMessages((prevParsed) => ({
         ...prevParsed,
-        [index]: !reset ? (prevParsed[index] || '') + newParsedContent : newParsedContent,
+        [index]: !reset && isLoading ? (prevParsed[index] || '') + newParsedContent : newParsedContent,
       }));
     }
   }, []);

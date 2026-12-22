@@ -313,7 +313,18 @@ export class ActionRunner {
     }
 
     const webcontainer = await this.#webcontainer;
-    const relativePath = nodePath.relative(webcontainer.workdir, action.filePath);
+
+    const absolutePath = nodePath.isAbsolute(action.filePath)
+      ? nodePath.normalize(action.filePath)
+      : nodePath.join(webcontainer.workdir, action.filePath);
+
+    const relativePath = nodePath.relative(webcontainer.workdir, absolutePath);
+
+    if (!relativePath || relativePath.startsWith('..') || nodePath.isAbsolute(relativePath)) {
+      const msg = `Refusing to write outside project root: ${action.filePath} -> ${relativePath}`;
+      logger.error(msg);
+      throw new Error(msg);
+    }
 
     let folder = nodePath.dirname(relativePath);
 
@@ -326,6 +337,7 @@ export class ActionRunner {
         logger.debug('Created folder', folder);
       } catch (error) {
         logger.error('Failed to create folder\n\n', error);
+        throw error;
       }
     }
 
@@ -334,6 +346,7 @@ export class ActionRunner {
       logger.debug(`File written ${relativePath}`);
     } catch (error) {
       logger.error('Failed to write file\n\n', error);
+      throw error;
     }
   }
 

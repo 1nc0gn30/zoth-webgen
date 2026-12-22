@@ -209,9 +209,24 @@ ${value.content}
         return;
       }
 
+      // Strip lockfiles and node_modules from IndexedDB snapshots so saves stay fast and small.
+      const prunedFiles: FileMap = {};
+
+      for (const [filePath, dirent] of Object.entries(files || {})) {
+        if (
+          filePath.includes('/node_modules/') ||
+          filePath.startsWith('node_modules/') ||
+          /(?:^|\/)(?:package-lock\.json|pnpm-lock\.yaml|yarn\.lock)$/i.test(filePath)
+        ) {
+          continue;
+        }
+
+        prunedFiles[filePath] = dirent;
+      }
+
       const snapshot: Snapshot = {
         chatIndex: chatIdx,
-        files,
+        files: prunedFiles,
         summary: chatSummary,
       };
 

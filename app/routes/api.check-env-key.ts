@@ -18,8 +18,8 @@ export const loader: LoaderFunction = async ({ context, request }) => {
     return Response.json({ isSet: false });
   }
 
-  if (provider === 'AntigravityGateway') {
-    // Keyless local gateway: the Antigravity proxy holds credentials, no env key needed.
+  if (provider === 'AntigravityGateway' || provider === 'MuseCode') {
+    // Keyless local providers: the Antigravity proxy and the Muse CLI hold credentials, no env key needed.
     return Response.json({ isSet: true });
   }
 

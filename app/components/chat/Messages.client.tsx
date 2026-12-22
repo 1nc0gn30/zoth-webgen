@@ -1,7 +1,6 @@
 import { useLocation } from '@remix-run/react';
 import type { Message } from 'ai';
-import { Fragment } from 'react';
-import { forwardRef } from 'react';
+import { Fragment, forwardRef, memo, useCallback } from 'react';
 import type { ForwardedRef } from 'react';
 import { toast } from 'react-toastify';
 import { AssistantMessage } from './AssistantMessage';
@@ -24,18 +23,21 @@ interface MessagesProps {
   addToolResult: ({ toolCallId, result }: { toolCallId: string; result: any }) => void;
 }
 
-export const Messages = forwardRef<HTMLDivElement, MessagesProps>(
-  (props: MessagesProps, ref: ForwardedRef<HTMLDivElement> | undefined) => {
+export const Messages = memo(
+  forwardRef<HTMLDivElement, MessagesProps>((props: MessagesProps, ref: ForwardedRef<HTMLDivElement> | undefined) => {
     const { id, isStreaming = false, messages = [] } = props;
     const location = useLocation();
 
-    const handleRewind = (messageId: string) => {
-      const searchParams = new URLSearchParams(location.search);
-      searchParams.set('rewindTo', messageId);
-      window.location.search = searchParams.toString();
-    };
+    const handleRewind = useCallback(
+      (messageId: string) => {
+        const searchParams = new URLSearchParams(location.search);
+        searchParams.set('rewindTo', messageId);
+        window.location.search = searchParams.toString();
+      },
+      [location.search],
+    );
 
-    const handleFork = async (messageId: string) => {
+    const handleFork = useCallback(async (messageId: string) => {
       try {
         if (!db || !chatId.get()) {
           toast.error('Chat persistence is not available');
@@ -47,7 +49,7 @@ export const Messages = forwardRef<HTMLDivElement, MessagesProps>(
       } catch (error) {
         toast.error('Failed to fork chat: ' + (error as Error).message);
       }
-    };
+    }, []);
 
     return (
       <div id={id} className={props.className} ref={ref}>
@@ -98,5 +100,5 @@ export const Messages = forwardRef<HTMLDivElement, MessagesProps>(
         )}
       </div>
     );
-  },
+  }),
 );

@@ -25,7 +25,7 @@ export interface Shortcuts {
 }
 
 export const URL_CONFIGURABLE_PROVIDERS = ['Ollama', 'LMStudio', 'OpenAILike'];
-export const LOCAL_PROVIDERS = ['ZothLocal', 'AntigravityGateway', 'OpenAILike', 'LMStudio', 'Ollama'];
+export const LOCAL_PROVIDERS = ['ZothLocal', 'AntigravityGateway', 'MuseCode', 'OpenAILike', 'LMStudio', 'Ollama'];
 
 export type ProviderSetting = Record<string, IProviderConfig>;
 
@@ -99,6 +99,7 @@ const getInitialProviderSettings = (): ProviderSetting => {
         enabled:
           provider.name === 'ZothLocal' ||
           provider.name === 'AntigravityGateway' ||
+          provider.name === 'MuseCode' ||
           !LOCAL_PROVIDERS.includes(provider.name),
       },
     };

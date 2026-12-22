@@ -6,7 +6,7 @@ import type { IProviderSetting } from '~/types/model';
 
 /**
  * Antigravity Gateway — the local OpenAI-compatible proxy (agy-hermes-proxy)
- * that fronts the Antigravity cloud engines: Gemini, Claude and gpt-oss.
+ * that fronts the Antigravity cloud engines: Gemini, Claude and orchestrator.
  *
  * It lives on 127.0.0.1:18000 and needs no key from the browser: the proxy
  * holds the upstream credentials itself. Models are discovered live from
@@ -15,16 +15,35 @@ import type { IProviderSetting } from '~/types/model';
 const GATEWAY_DEFAULT_BASE_URL = 'http://127.0.0.1:18000/v1';
 
 /*
- * Context windows verified against the live gateway catalog; anything new
- * discovered dynamically gets conservative defaults until confirmed.
+ * Live gateway catalog verified 2026-12-16 via GET /v1/models (also matches
+ * `agy models`). Anything new discovered dynamically gets conservative
+ * defaults until confirmed.
  */
 const KNOWN_LIMITS: Record<string, { maxTokenAllowed: number; maxCompletionTokens: number }> = {
-  'gemini-3.8-flash-high': { maxTokenAllowed: 1048576, maxCompletionTokens: 65536 },
-  'gemini-3.8-flash-medium': { maxTokenAllowed: 1048576, maxCompletionTokens: 65536 },
-  'gemini-4-argon-medium': { maxTokenAllowed: 1048576, maxCompletionTokens: 65536 },
-  'claude-sonnet-5-5-high': { maxTokenAllowed: 200000, maxCompletionTokens: 64000 },
+  'gemini-4-neon-high': { maxTokenAllowed: 1048576, maxCompletionTokens: 65536 },
+  'gemini-4-neon-xhigh': { maxTokenAllowed: 1048576, maxCompletionTokens: 65536 },
+  'gemini-4-neon-medium': { maxTokenAllowed: 1048576, maxCompletionTokens: 65536 },
+  'gemini-4-neon-low': { maxTokenAllowed: 1048576, maxCompletionTokens: 65536 },
+  'gemini-4-carbon-medium': { maxTokenAllowed: 1048576, maxCompletionTokens: 65536 },
+  'gemini-4-carbon-high': { maxTokenAllowed: 1048576, maxCompletionTokens: 65536 },
+  'gemini-4-carbon-low': { maxTokenAllowed: 1048576, maxCompletionTokens: 65536 },
+  'gemini-helium-high': { maxTokenAllowed: 1048576, maxCompletionTokens: 65536 },
+  'gemini-helium-xhigh': { maxTokenAllowed: 1048576, maxCompletionTokens: 65536 },
+  'gemini-helium-medium': { maxTokenAllowed: 1048576, maxCompletionTokens: 65536 },
+  'gemini-helium-low': { maxTokenAllowed: 1048576, maxCompletionTokens: 65536 },
+  'gemini-4-hydrogen-high': { maxTokenAllowed: 1048576, maxCompletionTokens: 65536 },
+  'gemini-4-hydrogen-xhigh': { maxTokenAllowed: 1048576, maxCompletionTokens: 65536 },
+  'gemini-4-hydrogen-medium': { maxTokenAllowed: 1048576, maxCompletionTokens: 65536 },
+  'gemini-4-hydrogen-low': { maxTokenAllowed: 1048576, maxCompletionTokens: 65536 },
+  'gemini-pro-orchestrator-neon': { maxTokenAllowed: 1048576, maxCompletionTokens: 65536 },
+  'gemini-pro-orchestrator': { maxTokenAllowed: 1048576, maxCompletionTokens: 65536 },
+  'gemini-pro-orchestrator-argon': { maxTokenAllowed: 1048576, maxCompletionTokens: 65536 },
+  'claude-opus-5-5-low': { maxTokenAllowed: 200000, maxCompletionTokens: 64000 },
+  'claude-opus-5-5-medium': { maxTokenAllowed: 200000, maxCompletionTokens: 64000 },
   'claude-opus-5-5-high': { maxTokenAllowed: 200000, maxCompletionTokens: 64000 },
-  'gpt-oss-120b-medium': { maxTokenAllowed: 131072, maxCompletionTokens: 32768 },
+  'claude-sonnet-5-5-low': { maxTokenAllowed: 200000, maxCompletionTokens: 64000 },
+  'claude-sonnet-5-5-medium': { maxTokenAllowed: 200000, maxCompletionTokens: 64000 },
+  'claude-sonnet-5-5-high': { maxTokenAllowed: 200000, maxCompletionTokens: 64000 },
 };
 
 function labelFor(id: string, ownedBy?: string): string {
@@ -134,6 +153,7 @@ export default class AntigravityGatewayProvider extends BaseProvider {
     const openai = createOpenAI({
       baseURL,
       apiKey: apiKeys?.[this.name] || 'zoth-local-gateway',
+      compatibility: 'strict',
     });
 
     return openai(model);

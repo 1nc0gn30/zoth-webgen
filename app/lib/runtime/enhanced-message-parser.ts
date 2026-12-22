@@ -32,16 +32,18 @@ export class EnhancedStreamingMessageParser extends StreamingMessageParser {
     super(options);
   }
 
-  parse(messageId: string, input: string): string {
+  parse(messageId: string, input: string, isStreaming = false): string {
     // First try the normal parsing
     let output = super.parse(messageId, input);
 
-    // If no artifacts were detected, check for code blocks that should be files
-    if (!this._hasDetectedArtifacts(input)) {
+    /*
+     * Only run fallback code-block auto-wrapping AFTER streaming finishes so we never
+     * run heavy [\s\S]*? regexes or reset() parser state mid-stream (which freezes/crashes the tab).
+     */
+    if (!isStreaming && !this._hasDetectedArtifacts(input) && input.includes('```')) {
       const enhancedInput = this._detectAndWrapCodeBlocks(messageId, input);
 
       if (enhancedInput !== input) {
-        // Reset and reparse with enhanced input
         this.reset();
         output = super.parse(messageId, enhancedInput);
       }

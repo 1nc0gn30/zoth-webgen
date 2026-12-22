@@ -34,7 +34,7 @@ export const ZothBentoFeatures: React.FC<ZothBentoFeaturesProps> = ({ onSelectCl
   };
 
   return (
-    <div className="w-full max-w-chat mx-auto px-4 mb-2.5">
+    <div className="w-full max-w-4xl mx-auto px-4 mb-2.5">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {/* Card 1: Frontier Cloud Models */}
         <div
@@ -42,20 +42,20 @@ export const ZothBentoFeatures: React.FC<ZothBentoFeaturesProps> = ({ onSelectCl
           className="group relative overflow-hidden rounded-2xl border border-[#D4AF37]/20 bg-gradient-to-b from-[#14141E]/90 to-[#0A0A0F]/90 p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/50 hover:shadow-[0_8px_30px_rgba(212,175,55,0.15)] cursor-pointer"
         >
           <div className="absolute top-0 right-0 h-24 w-24 bg-gradient-to-br from-[#D4AF37]/10 to-transparent blur-xl pointer-events-none" />
-          <div className="flex items-center justify-between mb-2">
-            <div className="w-7 h-7 rounded-lg bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] group-hover:scale-110 transition-transform">
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <div className="w-7 h-7 rounded-lg bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] group-hover:scale-110 transition-transform shrink-0">
               <div className="i-ph:sparkle-fill text-base" />
             </div>
-            <span className="text-[10px] font-mono uppercase font-bold tracking-wider px-2 py-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-400">
-              Frontier LLMs
+            <span className="text-[10px] font-mono uppercase font-bold tracking-wider px-2 py-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-400 whitespace-nowrap">
+              AGY Cloud
             </span>
           </div>
           <h3 className="text-sm font-bold text-white group-hover:text-[#F5E6AB] transition-colors flex items-center gap-1.5">
-            Frontier Cloud Models
+            Cloud Models (Keyless)
             <span className="i-ph:arrow-right text-xs opacity-0 group-hover:opacity-100 transition-opacity text-[#D4AF37]" />
           </h3>
           <p className="text-xs text-bolt-elements-textSecondary mt-1 leading-relaxed">
-            Architect with Gemini 2.5 Flash, Grok CLI, Nous Hermes, AGY, and frontier runners.
+            Gemini Neon, Gemini Helium, Claude Sonnet/Opus, and Orchestrator via Antigravity Cloud proxy.
           </p>
         </div>
 
@@ -65,11 +65,11 @@ export const ZothBentoFeatures: React.FC<ZothBentoFeaturesProps> = ({ onSelectCl
           className="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#14141E]/90 to-[#0A0A0F]/90 p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/40 hover:shadow-[0_8px_30px_rgba(6,182,212,0.12)] cursor-pointer"
         >
           <div className="absolute top-0 right-0 h-24 w-24 bg-gradient-to-br from-cyan-500/10 to-transparent blur-xl pointer-events-none" />
-          <div className="flex items-center justify-between mb-2">
-            <div className="w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <div className="w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform shrink-0">
               <div className="i-ph:browsers-duotone text-base" />
             </div>
-            <span className="text-[10px] font-mono uppercase font-bold tracking-wider px-2 py-0.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400">
+            <span className="text-[10px] font-mono uppercase font-bold tracking-wider px-2 py-0.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 whitespace-nowrap">
               In-Browser
             </span>
           </div>
@@ -88,11 +88,11 @@ export const ZothBentoFeatures: React.FC<ZothBentoFeaturesProps> = ({ onSelectCl
           className="group relative overflow-hidden rounded-2xl border border-purple-500/20 bg-gradient-to-b from-[#14141E]/90 to-[#0A0A0F]/90 p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-purple-500/50 hover:shadow-[0_8px_30px_rgba(168,85,247,0.15)] cursor-pointer"
         >
           <div className="absolute top-0 right-0 h-24 w-24 bg-gradient-to-br from-purple-500/10 to-transparent blur-xl pointer-events-none" />
-          <div className="flex items-center justify-between mb-2">
-            <div className="w-7 h-7 rounded-lg bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform">
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <div className="w-7 h-7 rounded-lg bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform shrink-0">
               <div className="i-ph:plug-charging-fill text-base" />
             </div>
-            <span className="text-[10px] font-mono uppercase font-bold tracking-wider px-2 py-0.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 flex items-center gap-1">
+            <span className="text-[10px] font-mono uppercase font-bold tracking-wider px-2 py-0.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 flex items-center gap-1 whitespace-nowrap">
               Host CLIs
             </span>
           </div>

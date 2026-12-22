@@ -565,10 +565,6 @@ export class WorkbenchStore {
     }
 
     if (data.action.type === 'file') {
-      if (!isStreaming) {
-        pushBuildLog('file', `Wrote ${data.action.filePath}`, `${(data.action.content || '').length} chars`);
-      }
-
       const wc = await webcontainer;
       const fullPath = path.join(wc.workdir, data.action.filePath);
 
@@ -600,6 +596,7 @@ export class WorkbenchStore {
 
       if (!isStreaming) {
         await artifact.runner.runAction(data);
+        pushBuildLog('file', `Wrote ${data.action.filePath}`, `${(data.action.content || '').length} chars`);
         this.resetAllFileModifications();
       }
     } else {

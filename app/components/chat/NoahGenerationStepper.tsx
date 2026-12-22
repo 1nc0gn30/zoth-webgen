@@ -1,5 +1,7 @@
+import { useStore } from '@nanostores/react';
 import { motion, AnimatePresence } from 'framer-motion';
 import React, { useState, useEffect } from 'react';
+import { buildLogAtom } from '~/lib/stores/buildLog';
 
 interface NoahGenerationStepperProps {
   isStreaming: boolean;
@@ -8,12 +10,13 @@ interface NoahGenerationStepperProps {
 
 export const NoahGenerationStepper: React.FC<NoahGenerationStepperProps> = ({
   isStreaming,
-  activeModel = 'Gemini 2.5 Flash',
+  activeModel = 'gemini-4-neon-high',
 }) => {
   const [seconds, setSeconds] = useState(0);
+  const logLines = useStore(buildLogAtom);
 
   useEffect(() => {
-    let interval: NodeJS.Timeout;
+    let interval: ReturnType<typeof setInterval>;
 
     if (isStreaming) {
       setSeconds(0);
@@ -31,66 +34,84 @@ export const NoahGenerationStepper: React.FC<NoahGenerationStepperProps> = ({
     return null;
   }
 
-  // Determine stage based on elapsed generation time
-  const currentStep = seconds < 3 ? 1 : seconds < 8 ? 2 : seconds < 18 ? 3 : 4;
+  // Derive real progress from buildLogAtom instead of fake elapsed timers
+  const fileCount = logLines.filter((l) => l.kind === 'file').length;
+  const shellCount = logLines.filter((l) => l.kind === 'shell').length;
+  const hasStart = logLines.some((l) => l.kind === 'start');
+  const lastLine = logLines[logLines.length - 1];
 
   const STEPS = [
-    { id: 1, label: 'Architecture & Scaffolding', icon: 'i-ph:tree-structure' },
-    { id: 2, label: 'Design Tokens & FX Injected', icon: 'i-ph:paint-brush' },
-    { id: 3, label: 'React Components & Hooks', icon: 'i-ph:code' },
-    { id: 4, label: 'WebContainer Port 5173 Live', icon: 'i-ph:rocket-launch' },
+    { id: 1, label: 'Prompt Sent', done: true, active: logLines.length === 0, icon: 'i-ph:paper-plane-right' },
+    {
+      id: 2,
+      label: fileCount > 0 ? `${fileCount} Files Written` : 'Generating Files',
+      done: shellCount > 0 || hasStart,
+      active: !shellCount && !hasStart && logLines.length > 0,
+      icon: 'i-ph:code',
+    },
+    {
+      id: 3,
+      label: shellCount > 0 ? `${shellCount} Shell Steps` : 'Installing Deps',
+      done: hasStart,
+      active: shellCount > 0 && !hasStart,
+      icon: 'i-ph:terminal',
+    },
+    {
+      id: 4,
+      label: hasStart ? 'Dev Server Started' : 'Preview Pending',
+      done: hasStart,
+      active: false,
+      icon: 'i-ph:rocket-launch',
+    },
   ];
 
   return (
     <AnimatePresence>
       <motion.div
-        initial={{ opacity: 0, y: -6 }}
+        initial={{ opacity: 0, y: -4 }}
         animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -6 }}
-        className="w-full max-w-chat mx-auto mb-2 p-3 rounded-xl border border-white/10 bg-[#0B0F17]/90 backdrop-blur-md shadow-xl flex flex-col gap-2 font-mono text-xs select-none"
+        exit={{ opacity: 0, y: -4 }}
+        className="w-full max-w-chat mx-auto mb-1 p-2.5 rounded-xl border border-white/10 bg-[#0B0F17]/95 backdrop-blur-md shadow-lg flex flex-col gap-1.5 font-mono text-xs select-none"
       >
-        <div className="flex items-center justify-between border-b border-white/5 pb-2">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            <span className="font-bold text-white tracking-wider">Autonomous WebGen Pipeline Active</span>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+            <span className="font-bold text-white text-[11px] truncate">
+              {lastLine ? lastLine.message : 'Streaming response…'}
+            </span>
           </div>
-          <div className="flex items-center gap-2 text-[11px] text-neutral-400">
-            <span className="px-2 py-0.5 rounded border border-[#D4AF37]/30 bg-[#D4AF37]/10 text-[#D4AF37]">
+          <div className="flex items-center gap-1.5 text-[10px] text-neutral-400 shrink-0">
+            <span className="px-1.5 py-0.5 rounded border border-[#D4AF37]/30 bg-[#D4AF37]/10 text-[#D4AF37]">
               {activeModel}
             </span>
-            <span className="font-bold text-emerald-400">{seconds}s elapsed</span>
+            <span className="font-bold text-emerald-400 tabular-nums">{seconds}s</span>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-          {STEPS.map((step) => {
-            const isCompleted = currentStep > step.id;
-            const isCurrent = currentStep === step.id;
-
-            return (
-              <div
-                key={step.id}
-                className={`p-2 rounded-lg border transition-all flex items-center gap-2 ${
-                  isCompleted
-                    ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-                    : isCurrent
-                      ? 'border-blue-500/50 bg-blue-500/15 text-blue-200 shadow-[0_0_12px_rgba(59,130,246,0.2)]'
-                      : 'border-white/5 bg-white/[0.02] text-neutral-500'
-                }`}
-              >
-                <div className="text-sm shrink-0">
-                  {isCompleted ? (
-                    <span className="i-ph:check-circle-fill text-emerald-400" />
-                  ) : isCurrent ? (
-                    <span className="i-svg-spinners:90-ring-with-bg text-blue-400 animate-spin" />
-                  ) : (
-                    <span className={step.icon} />
-                  )}
-                </div>
-                <span className="text-[10px] font-medium leading-tight truncate">{step.label}</span>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+          {STEPS.map((step) => (
+            <div
+              key={step.id}
+              className={`px-2 py-1 rounded-md border flex items-center gap-1.5 ${
+                step.done
+                  ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+                  : step.active
+                    ? 'border-cyan-500/40 bg-cyan-500/10 text-cyan-200'
+                    : 'border-white/5 bg-white/[0.02] text-neutral-500'
+              }`}
+            >
+              <div className="text-xs shrink-0">
+                {step.done ? (
+                  <span className="i-ph:check-circle-fill text-emerald-400" />
+                ) : step.active ? (
+                  <span className="i-svg-spinners:90-ring-with-bg text-cyan-400" />
+                ) : (
+                  <span className={step.icon} />
+                )}
               </div>
-            );
-          })}
+              <span className="text-[10px] font-medium leading-tight truncate">{step.label}</span>
+            </div>
+          ))}
         </div>
       </motion.div>
     </AnimatePresence>

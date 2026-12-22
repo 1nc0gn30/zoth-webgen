@@ -58,6 +58,8 @@ export function Chat() {
   );
 }
 
+let lastPersistTs = 0;
+
 const processSampledMessages = createSampler(
   (options: {
     messages: Message[];
@@ -69,7 +71,15 @@ const processSampledMessages = createSampler(
     const { messages, initialMessages, isLoading, parseMessages, storeMessageHistory } = options;
     parseMessages(messages, isLoading);
 
-    if (messages.length > initialMessages.length) {
+    /*
+     * During streaming, throttle IndexedDB snapshot writes to once every 2s so
+     * large lockfiles/messages don't freeze the renderer or spike RAM.
+     */
+    const now = Date.now();
+    const shouldPersist = messages.length > initialMessages.length && (!isLoading || now - lastPersistTs >= 2000);
+
+    if (shouldPersist) {
+      lastPersistTs = now;
       storeMessageHistory(messages).catch((error) => {
         const text = error instanceof Error ? error.message : String(error);
         pushBuildLog('error', 'Chat history save failed', text);
@@ -83,7 +93,7 @@ const processSampledMessages = createSampler(
       });
     }
   },
-  50,
+  100,
 );
 
 interface ChatProps {
@@ -167,6 +177,7 @@ export const ChatImpl = memo(
       addToolResult,
     } = useChat({
       api: '/api/chat',
+      experimental_throttle: 120,
       body: {
         apiKeys,
         files: compactFileMap(files as any),

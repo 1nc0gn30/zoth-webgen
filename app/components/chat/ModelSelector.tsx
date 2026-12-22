@@ -101,43 +101,53 @@ export const CLOUD_MODEL_PRESETS: CloudModelPreset[] = [
   },
   {
     id: 'agy-gemini-flash',
-    name: 'Gemini Flash · AGY',
+    name: 'Gemini Neon · AGY',
     providerName: 'AntigravityGateway',
-    modelName: 'gemini-3.8-flash-high',
-    badge: 'LOCAL GATEWAY',
+    modelName: 'gemini-4-neon-high',
+    badge: 'AGY CLOUD',
     badgeType: 'fast',
     icon: '☁️',
-    description: 'Gemini via the local Antigravity gateway — no API key needed, proxy holds credentials.',
+    description: 'Cloud Gemini Neon via Antigravity proxy (NOT local GPU). No API key needed.',
+  },
+  {
+    id: 'agy-gemini-helium',
+    name: 'Gemini Helium · AGY',
+    providerName: 'AntigravityGateway',
+    modelName: 'gemini-helium-high',
+    badge: 'AGY CLOUD',
+    badgeType: 'frontier',
+    icon: '☁️',
+    description: 'Cloud Gemini Helium via Antigravity proxy (NOT local GPU). No API key needed.',
   },
   {
     id: 'agy-claude-sonnet',
     name: 'Claude Sonnet · AGY',
     providerName: 'AntigravityGateway',
     modelName: 'claude-sonnet-5-5-high',
-    badge: 'LOCAL GATEWAY',
+    badge: 'AGY CLOUD',
     badgeType: 'frontier',
     icon: '☁️',
-    description: 'Claude Sonnet via the local Antigravity gateway — keyless from this machine.',
+    description: 'Cloud Claude Sonnet via Antigravity proxy (NOT local GPU). Keyless from this host.',
   },
   {
     id: 'agy-claude-opus',
     name: 'Claude Opus · AGY',
     providerName: 'AntigravityGateway',
     modelName: 'claude-opus-5-5-high',
-    badge: 'LOCAL GATEWAY',
+    badge: 'AGY CLOUD',
     badgeType: 'flagship',
     icon: '☁️',
-    description: 'Claude Opus flagship via the local Antigravity gateway.',
+    description: 'Cloud Claude Opus via Antigravity proxy (NOT local GPU). Keyless from this host.',
   },
   {
-    id: 'agy-gpt-oss',
-    name: 'GPT-OSS 120B · AGY',
+    id: 'agy-orchestrator',
+    name: 'Orchestrator · AGY',
     providerName: 'AntigravityGateway',
-    modelName: 'gpt-oss-120b-medium',
-    badge: 'LOCAL GATEWAY',
+    modelName: 'gemini-pro-orchestrator',
+    badge: 'AGY CLOUD',
     badgeType: 'reasoning',
     icon: '☁️',
-    description: 'OpenAI gpt-oss 120B via the local Antigravity gateway.',
+    description: 'Cloud Antigravity orchestrator via local proxy (NOT local GPU). No API key needed.',
   },
 ];
 
@@ -211,6 +221,16 @@ export const LOCAL_HARNESS_PRESETS: CloudModelPreset[] = [
     badgeType: 'frontier',
     icon: '◈',
     description: 'Claude Code CLI on this host.',
+  },
+  {
+    id: 'muse-spark',
+    name: 'Muse',
+    providerName: 'MuseCode',
+    modelName: 'muse-spark-1.3',
+    badge: 'ZOTH OS',
+    badgeType: 'flagship',
+    icon: '✨',
+    description: 'Meta Muse on this host with full CLI model parity. No API key needed.',
   },
 ];
 
@@ -482,7 +502,7 @@ export const ModelSelector = ({
 
   const filteredProviders = useMemo(() => {
     const callableProviders = providerList.filter((p) => {
-      if (p.name === 'ZothLocal' || p.name === 'AntigravityGateway') {
+      if (p.name === 'ZothLocal' || p.name === 'AntigravityGateway' || p.name === 'MuseCode') {
         return true;
       }
 
@@ -692,7 +712,7 @@ export const ModelSelector = ({
 
   const visibleCloudPresets = useMemo(() => {
     return CLOUD_MODEL_PRESETS.filter((preset) => {
-      const keylessLocal = preset.providerName === 'AntigravityGateway';
+      const keylessLocal = preset.providerName === 'AntigravityGateway' || preset.providerName === 'MuseCode';
 
       const hasKey =
         keylessLocal || Boolean(apiKeys?.[preset.providerName]?.trim()) || Boolean(envKeyStatus[preset.providerName]);
@@ -744,8 +764,8 @@ export const ModelSelector = ({
         targetProvider = (PROVIDER_LIST as ProviderInfo[]).find((p) => p.name === preset.providerName);
       }
 
-      if (preset.providerName === 'ZothLocal') {
-        updateProviderSettings('ZothLocal', { enabled: true });
+      if (preset.providerName === 'ZothLocal' || preset.providerName === 'MuseCode') {
+        updateProviderSettings(preset.providerName, { enabled: true });
       }
 
       if (targetProvider && setProvider) {

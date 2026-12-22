@@ -13,6 +13,9 @@ export const ZothGuardrailBar: React.FC = () => {
     let hasRobots = false;
     let hasNetlifyToml = false;
 
+    const SOURCE_EXT = /\.(?:html?|tsx?|jsx?|mjs|cjs|astro|svelte|vue|svg|md)$/i;
+    const MAX_SCAN_BYTES = 120_000;
+
     for (const [filePath, dirent] of entries) {
       if (filePath.endsWith('robots.txt')) {
         hasRobots = true;
@@ -22,7 +25,16 @@ export const ZothGuardrailBar: React.FC = () => {
         hasNetlifyToml = true;
       }
 
-      if (dirent && dirent.type === 'file' && !dirent.isBinary && typeof dirent.content === 'string') {
+      if (
+        dirent &&
+        dirent.type === 'file' &&
+        !dirent.isBinary &&
+        typeof dirent.content === 'string' &&
+        dirent.content.length <= MAX_SCAN_BYTES &&
+        SOURCE_EXT.test(filePath) &&
+        !filePath.includes('node_modules/') &&
+        !/(?:package-lock\.json|pnpm-lock\.yaml|yarn\.lock)$/i.test(filePath)
+      ) {
         combined += `\n${dirent.content}`;
       }
     }

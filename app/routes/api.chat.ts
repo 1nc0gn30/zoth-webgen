@@ -148,7 +148,7 @@ async function chatAction({ context, request }: ActionFunctionArgs) {
           messageSliceId = processedMessages.length - 3;
         }
 
-        if (filePaths.length > 0 && contextOptimization) {
+        if (filePaths.length > 12 && contextOptimization) {
           logger.debug('Generating Chat Summary');
           dataStream.writeData({
             type: 'progress',

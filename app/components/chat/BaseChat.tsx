@@ -147,7 +147,19 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
     const TEXTAREA_MAX_HEIGHT = chatStarted ? 400 : 200;
     const [apiKeys, setApiKeys] = useState<Record<string, string>>(getApiKeysFromCookies());
     const [modelList, setModelList] = useState<ModelInfo[]>([]);
-    const [isModelSettingsCollapsed, setIsModelSettingsCollapsed] = useState(false);
+    const [isModelSettingsCollapsed, setIsModelSettingsCollapsed] = useState(chatStarted);
+    const [showChatPresets, setShowChatPresets] = useState(false);
+    const prevChatStartedRef = useRef(chatStarted);
+
+    useEffect(() => {
+      if (chatStarted && !prevChatStartedRef.current) {
+        setIsModelSettingsCollapsed(true);
+        setShowChatPresets(false);
+      }
+
+      prevChatStartedRef.current = chatStarted;
+    }, [chatStarted]);
+
     const [isListening, setIsListening] = useState(false);
     const [recognition, setRecognition] = useState<SpeechRecognition | null>(null);
     const [transcript, setTranscript] = useState('');
@@ -421,10 +433,10 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
                   <h1 className="font-space-grotesk text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-bolt-elements-textPrimary mb-2 animate-fade-in">
                     Zoth Bolt Full-Stack Architect
                   </h1>
-                  <p className="text-xs sm:text-sm lg:text-base mb-1.5 text-bolt-elements-textSecondary animate-fade-in animation-delay-200 max-w-[44rem] mx-auto">
-                    Build Awwwards-grade full-stack apps & 15s motion edits with any cloud LLM, Ollama model, or local
-                    CLI agent (AGY, Hermes, Grok, Claude, OpenCode, Cline, Aider) plus 200k+ free SVG & pixel-art
-                    assets.
+                  <p className="text-xs sm:text-sm lg:text-base mb-1.5 text-bolt-elements-textSecondary animate-fade-in animation-delay-200 max-w-[46rem] mx-auto">
+                    Build full-stack web apps, interactive WebGL scenes & 15s motion edits with AGY Cloud models,
+                    Ollama, or local CLI agents (AGY, Hermes, Grok, Claude, OpenCode, Cline, Aider) plus 200k+ free SVG
+                    & pixel-art assets.
                   </p>
                   <p className="text-[11px] font-mono text-bolt-elements-textTertiary mb-2 animate-fade-in animation-delay-200">
                     Supercharged for <span className="text-[#D4AF37]">Zoth Studio</span> &{' '}
@@ -444,12 +456,20 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
                   {() => (
                     <ZothBentoFeatures
                       onSelectCloudModel={() => {
+                        const agyProv = (providerList || PROVIDER_LIST)?.find(
+                          (p: any) => p.name === 'AntigravityGateway',
+                        );
+
                         const googleProv = (providerList || PROVIDER_LIST)?.find((p: any) => p.name === 'Google');
 
-                        if (googleProv) {
+                        if (agyProv) {
+                          setProvider?.(agyProv as any);
+                          setModel?.('gemini-4-neon-high');
+                          toast.success('☁️ AGY Cloud Active: gemini-4-neon-high');
+                        } else if (googleProv) {
                           setProvider?.(googleProv as any);
                           setModel?.('gemini-2.5-flash');
-                          toast.success('🌟 Frontier Cloud Model Active: Google Gemini 2.5 Flash');
+                          toast.success('🌟 Cloud Model Active: Google Gemini 2.5 Flash');
                         }
                       }}
                       onSelectStarter={() => {
@@ -488,9 +508,10 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
                 <ScrollToBottom />
               </StickToBottom.Content>
               <div
-                className={classNames('my-auto flex flex-col gap-2 w-full max-w-chat mx-auto z-prompt mb-6', {
-                  'sticky bottom-2': chatStarted,
-                })}
+                className={classNames(
+                  'my-auto flex flex-col gap-2 w-full mx-auto z-prompt',
+                  chatStarted ? 'max-w-chat sticky bottom-2 mb-2' : 'max-w-4xl mb-6',
+                )}
               >
                 <div className="flex flex-col gap-2">
                   {deployAlert && (
@@ -528,13 +549,29 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
                 {progressAnnotations && <ProgressCompilation data={progressAnnotations} />}
                 {(isStreaming || chatStarted) && <BuildLogStream isStreaming={isStreaming} />}
                 {chatStarted && (
-                  <PromptPresetStack
-                    compact
-                    input={input}
-                    onInput={(next) => {
-                      handleInputChange?.({ target: { value: next } } as any);
-                    }}
-                  />
+                  <div className="flex flex-col gap-2">
+                    <div className="flex items-center justify-end">
+                      <button
+                        type="button"
+                        onClick={() => setShowChatPresets((v) => !v)}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-white/10 bg-bolt-elements-background-depth-2/90 hover:border-[#D4AF37]/40 text-[10px] font-mono text-bolt-elements-textSecondary hover:text-[#F5E6AB] cursor-pointer transition-colors"
+                      >
+                        <span className={showChatPresets ? 'i-ph:caret-down' : 'i-ph:stack'} />
+                        <span>{showChatPresets ? 'Hide presets' : 'Prompt presets'}</span>
+                      </button>
+                    </div>
+                    {showChatPresets && (
+                      <div className="max-h-40 overflow-y-auto modern-scrollbar p-2 rounded-lg border border-white/10 bg-bolt-elements-background-depth-2/95">
+                        <PromptPresetStack
+                          compact
+                          input={input}
+                          onInput={(next) => {
+                            handleInputChange?.({ target: { value: next } } as any);
+                          }}
+                        />
+                      </div>
+                    )}
+                  </div>
                 )}
                 <ChatBox
                   isModelSettingsCollapsed={isModelSettingsCollapsed}

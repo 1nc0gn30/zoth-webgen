@@ -53,7 +53,7 @@ export const PromptPresetStack: React.FC<PromptPresetStackProps> = ({ input, onI
   };
 
   return (
-    <div className="w-full max-w-chat mx-auto flex flex-col gap-3">
+    <div className={`w-full mx-auto flex flex-col gap-3 ${compact ? 'max-w-chat' : 'max-w-4xl px-4'}`}>
       <div className="flex items-center justify-between px-1">
         <span className="text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-accent-500 flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-accent-500" />

@@ -89,7 +89,7 @@ export const NoahAestheticStrip: React.FC<NoahAestheticStripProps> = ({
       <div className="flex items-center gap-1.5 shrink-0 pr-1">
         <span className="text-[10px] uppercase font-mono font-bold tracking-wider text-neutral-400 flex items-center gap-1">
           <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-          <span>Noah Style:</span>
+          <span>Style:</span>
         </span>
       </div>
 

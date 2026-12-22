@@ -50,7 +50,7 @@ export function LocalModelsDetect({ activeProvider, activeModel, onSelect }: Loc
         type="button"
         onClick={scan}
         title="Rescan local model servers"
-        className="flex items-center px-1.5 py-0.5 rounded-md text-[10px] text-bolt-elements-textTertiary hover:text-bolt-elements-textPrimary border border-bolt-elements-borderColor/60 flex-shrink-0"
+        className="flex items-center px-1.5 py-0.5 rounded-md text-[10px] bg-transparent hover:bg-white/10 text-bolt-elements-textTertiary hover:text-bolt-elements-textPrimary border border-bolt-elements-borderColor/60 flex-shrink-0 cursor-pointer transition-colors"
       >
         <span className={classNames('i-ph:arrows-clockwise text-xs', loading ? 'animate-spin' : '')} />
       </button>
