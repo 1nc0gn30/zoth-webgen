@@ -1,221 +1,143 @@
 <div align="center">
-  <img src="public/assets/zoth-bolt-hero.svg" alt="Zoth Bolt — Full-Stack AI & Motion Architect Hero Banner" width="100%" />
+
+<img src="public/assets/zoth-bolt-hero.svg" alt="Zoth Bolt hero banner" width="100%" />
+
+<h1>Zoth Bolt (zoth-webgen)</h1>
+
+<p>Local-first AI web application workbench, motion template engine, and 18-tool Model Context Protocol (MCP) server on the open-source <code>bolt.diy</code> foundation.</p>
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
+[![Version](https://img.shields.io/badge/version-3.0.0-blue.svg?style=flat-square)](package.json)
+[![Node](https://img.shields.io/badge/node-%3E%3D18.18.0-333333.svg?style=flat-square)](package.json)
+[![pnpm](https://img.shields.io/badge/pnpm-9.14.4-orange.svg?style=flat-square)](package.json)
+
 </div>
 
-<br />
+| Providers (`server.py`) | Templates (`server.py`) |
+|---|---|
+| 11 (`/api/providers`) | 6 (`/api/templates`) |
 
-<div align="center">
-  <a href="https://zoth.nullai.tech/webgen"><img src="https://img.shields.io/badge/Zoth_Bolt-v3.5_Architect-D4AF37?style=for-the-badge&logo=lightning&logoColor=black" alt="Zoth Bolt v3.5" /></a>
-  <a href="https://github.com/stackblitz-labs/bolt.diy"><img src="https://img.shields.io/badge/Lineage-Open--Source_bolt.diy-38BDF8?style=for-the-badge&logo=stackblitz&logoColor=black" alt="Built on Open-Source bolt.diy" /></a>
-  <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X"><img src="https://img.shields.io/badge/%E2%98%95_Buy_Us_a_Coffee-Stripe-635bff?style=for-the-badge" alt="Buy Us a Coffee" /></a>
-  <a href="solana:GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK"><img src="https://img.shields.io/badge/%E2%97%8E_Tip-Solana-14f195?style=for-the-badge" alt="Solana Tip" /></a>
-</div>
+| MCP tools (`packages/mcp-server/index.mjs`) | Dev server (`vite.config.ts`) |
+|---|---|
+| 18 over stdio (JSON-RPC 2.0) | `http://127.0.0.1:5173` |
 
-# ⚡ Zoth Bolt — Full-Stack AI & Motion Architect (`:5173`)
+## 30-Second Quickstart
 
-> **Where Sovereign Software & High-Craft Motion Begin.**  
-> **Zoth Bolt** is the primary Full-Stack AI, Motion Edit, and WebContainer IDE inside **[Zoth Studio v2](https://zoth.nullai.tech)** and **[ZothOS Linux 3.3](https://zothos.nullai.tech)** — proudly built upon the open-source **[`bolt.diy`](https://github.com/stackblitz-labs/bolt.diy)** foundation and supercharged into an Awwwards-grade creation powerhouse by **1nc0gn30 • NullAI ([@1nc0gn30](https://github.com/1nc0gn30))**.
+```bash
+git clone https://github.com/1nc0gn30/zoth-webgen.git
+cd zoth-webgen
+pnpm install
+pnpm run dev        # pre-start.cjs + remix vite:dev -> http://127.0.0.1:5173
+```
 
----
+Static + REST alternative (defaults `--host 127.0.0.1 --port 5173`):
 
-## 🏆 Head-to-Head vs. Cloud AI Website Builders
+```bash
+python3 server.py
+curl -s http://127.0.0.1:5173/health
+curl -s http://127.0.0.1:5173/api/providers
+curl -s http://127.0.0.1:5173/api/templates
+```
 
-| Capability | v0 (Vercel) | Lovable.dev | Bolt.new | Replit Agent | Framer AI / Relume | **⚡ Zoth Bolt (`:5173`) + QuickSite (`:8092`)** |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **AI Provider Freedom** | Locked | Locked | Locked | Locked | Locked | **23+ Cloud Providers + Ollama + 9 Local CLI Agents (`agy`, `hermes`, `grok`, `claude`, `opencode`, `cline`, `aider`, `codex`, `gemini`)** |
-| **Motion Graphics & Shaders** | Basic CSS | Basic CSS | Basic CSS | None | Scroll Presets | **6 Cinema Motion Templates + 60fps `@teknium` Braille/Dither/ASCII Shaders + 15s Showreel Engine** |
-| **Built-In Asset & Icon Vault** | Lucide only | Lucide only | Lucide only | Basic | Basic | **200k+ Live Iconify SVGs + 16-Bit Pixel Art Sprites + Multi-Layer Vector Crests + WebAudio SFX** |
-| **Live URL Clone / Remix** | Screenshot | Plugins | Via Same.new | Partial | No | **Native `/api/zoth/url-blueprint` DOM, Palette & Typography Deconstructor** |
-| **Visual Section Composer** | No | No | No | No | **Yes (Relume)** | **Interactive Section Stack Composer + Curated Avant-Garde Font/Palette Tokens** |
-| **Visual Click-to-Edit Mode** | Design Mode | Visual Edit | No | No | Yes | **Inline `contentEditable` Click-to-Edit DOM Mutator + 1-Click Live Theme Swapper** |
-| **Live SEO/AEO Guardrail & Auto-Fix** | No | Partial | Console only | Self-test | Basic SEO | **8-Point Sovereign Guardrail Auditor (`100/100`) + 1-Click Auto-Healer + Design Director Rubric** |
-| **Triple-Viewport Matrix (`375`/`768`/`1280`)** | Single | Single | Single | Single | **Yes** | **Simultaneous 3-Viewport Responsive Matrix Stage** |
+```mermaid
+flowchart LR
+    U[Prompt in chat UI] --> R[Remix + WebContainer<br/>127.0.0.1:5173]
+    R --> C[Cloud providers<br/>OpenAI / Anthropic / Gemini / OpenRouter / DeepSeek]
+    R --> L[Local runtimes<br/>Ollama 127.0.0.1:11434 · LM Studio · CLI agents]
+    R --> O[Web app output + preview]
+    S[server.py<br/>127.0.0.1:5173] --> H["/health · /api/providers · /api/templates"]
+    M[MCP clients<br/>Claude Code · Cursor · Hermes · agy] -->|"stdio · WEBGEN_URL"| P[packages/mcp-server/index.mjs<br/>18 tools]
+    P --> R
+```
 
----
+## What It Does
 
-## 💎 Core Capabilities
+1. **Multi-provider and local CLI routing.** Cloud endpoints (OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, Groq, Mistral, xAI, Together AI) plus local Ollama (`http://127.0.0.1:11434`) and LM Studio servers, plus local CLI agents (`agy`, `hermes`, `claude`, `ollama`, `git`, `bash` via `webgen_run_tool`, and `claude-cli`, `opencode`, `cline`, `aider`, `codex-cli`, `gemini-cli` prompt paths) with a deterministic sub-50ms `zoth-bolt-instant` path.
+2. **Motion and shader seeding.** Six deterministic HTML5/Canvas/SVG motion templates (`app/components/motion/`, `MotionShowreelModal.tsx`): 15-second launch showreel, Unicode `U+2800` Braille / Bayer 4x4 dither shader stage, 16-bit pixel arcade stage, isometric multi-layer SVG exploded view, neighborhood commerce drop, and client-side SaaS utility. The design catalog (380+ entries via `webgen_get_design_catalog`) spans frameworks, UI systems including Google Material 3, motion engines, typography pairings, and media packs; apply entries with `webgen_apply_design_preset`.
+3. **Asset vault and live URL blueprinting.** 200,000+ Iconify vector icons, built-in 16x16 crisp-edge pixel SVGs, procedural WebAudio cues, and `/api/zoth/url-blueprint` DOM, palette, and typography extraction (`app/routes/api.zoth.url-blueprint.ts`, `zoth_bolt_deconstruct_live_url`).
+4. **Production guardrail (`ZothGuardrailBar`, `/api/zoth/self-critique`).** Audits workspace HTML against an 8-point checklist (`robots.txt`, `netlify.toml`, `Schema.org @graph` with `WebApplication` + `FAQPage`, OpenGraph headers, `alt` attribute coverage, viewport meta, attribution) with single-click remediation (`app/routes/api.zoth.self-critique.ts`).
 
-### 1. Universal AI Providers, Local Ollama & 9 Local CLI Agents
-Run Zoth Bolt with **zero vendor lock-in**:
-- **Cloud Providers (23+)**: Google Gemini (`gemini-2.5-flash`, `gemini-2.5-pro`), Anthropic Claude, OpenAI, OpenRouter, DeepSeek, Groq, xAI Grok, Mistral, Cohere, Together, Perplexity, Fireworks, Cerebras, Amazon Bedrock.
-- **Local Model Servers**: Ollama (`127.0.0.1:11434`), LM Studio, OpenAI-like local endpoints.
-- **Local Sovereign CLI Agents (`ZothLocal` Provider)**:
-  - `zoth-bolt-instant` — Instant deterministic HTML5/SVG/Motion Synthesizer (`<50ms`, zero API keys required)
-  - `agy` — Google Antigravity CLI Agent
-  - `hermes` — Hermes Autonomous Agent (`~/.hermes`)
-  - `grok-cli` — Grok Bot CLI
-  - `claude-cli` — Claude Code CLI
-  - `opencode` — OpenCode CLI
-  - `cline` — Cline Autonomous CLI
-  - `aider` — Aider Pair Programmer
-  - `codex-cli` & `gemini-cli`
+## Commands & Routes
 
-### 2. 🎬 6 Production Motion Edit & `@teknium` Uncommon Web Shader Templates
-Every site can be seeded with deterministic 60fps choreography:
-1. **`claude-15s-showreel`** — 15-Second 6-Scene Claude Motion Launch Showreel with timeline scrubber & aperture handoff
-2. **`teknium-uncommon-shader`** — `@teknium` 60fps HTML5 Canvas Shader Stage (Unicode Braille Wave `U+2800`, Bayer 4x4 Ordered Dither, Kinetic ASCII Matrix)
-3. **`gameboy-pixel-cinema`** — 16-Bit Pixel Art & Retro CRT Phosphor Arcade (`shape-rendering="crispEdges"` 16x16 sprites + WebAudio 8-bit chiptune synth)
-4. **`hermes-commerce-drop`** — Instant 15-Minute Neighborhood Commerce & Delivery Drop (`Sprig`, `Hatch`, `Hush`) with animated SVG ETA ring
-5. **`scroll-choreography-deck`** — 3D Isometric Multi-Layer SVG Exploded View with interactive layer-separation slider
-6. **`sovereign-saas-funnel`** — Sovereign Micro-SaaS Utility with real client-side AST/linter gauges + Dual Stripe & Solana Tip funnel
+| Interface | Command / request (source on disk) | Result |
+|---|---|---|
+| Install | `pnpm install` (`packageManager: pnpm@9.14.4`) | Dependencies installed |
+| Dev | `pnpm run dev` (`package.json` → `pre-start.cjs` + `remix vite:dev`) | Workbench at `http://127.0.0.1:5173` |
+| Build | `pnpm run build` (`remix vite:build`) | Client bundle in `build/client` |
+| Serve | `pnpm run start` (`wrangler pages dev ./build/client`) | Preview of production build |
+| Typecheck | `pnpm run typecheck` (`tsc`) | Type errors, if any |
+| Lint | `pnpm run lint` (`eslint app`) | Lint report for `app/` |
+| Tests | `pnpm run test` (`vitest --run`) | Unit suite result |
+| Static server | `python3 server.py [--host 127.0.0.1] [--port 5173]` (`server.py`) | Static `public/` + REST API |
+| Health | `GET /health`, `GET /api/health` (`server.py`, `app/routes/api.health.ts`) | `{"status": "healthy", ...}` |
+| Data | `GET /api/providers`, `GET /api/templates` (`server.py`) | 11 providers, 6 templates |
+| Remix APIs | `/api/zoth/url-blueprint`, `/api/zoth/self-critique`, `/api/webgen/control`, `/api/webgen/events`, `/api/zoth/bridge` (`app/routes/`) | Blueprint, critique, control, events, bridge |
+| MCP | `node packages/mcp-server/index.mjs` with `WEBGEN_URL=http://127.0.0.1:5173` | 18 tools over stdio |
 
-### 3. 🛡️ 200,000+ Free Icons, 16-Bit Pixel Art SVGs & Bespoke Vector Crests
-Open the **Command Vault (`Assets & Motion` button in the header)** to search and inject:
-- **Live Iconify Search**: 200,000+ free SVG icons across `pixelarticons`, `lucide`, `ph`, `game-icons`, and `simple-icons`
-- **Built-In 16x16 Pixel Art SVGs**: Sovereign Crown, Golden Bolt, Aegis Shield, Pixel Potion, Relic Blade, Autonomous Bot, Emerald Gem, Pixel Flame
-- **Multi-Layer Vector Crests**: Alchemical Hex-Core, Botanical Emerald Seal, Nocturnal Velvet Crest, Isometric Compute Cube
-- **Zero-Key DiceBear Pixel-Art Character Sprite Generator** & **WebAudio Procedural Sound FX**
+## MCP Server Integration (18 Tools, Model Context Protocol)
 
-### 4. 🔗 Live URL Deconstructor, Relume Section Composer & 100/100 Guardrail Auto-Healer
-- **`POST /api/zoth/url-blueprint`**: Fetches any live website, extracts its headings, navigation, color hex swatches, and typography, and generates a 1-click Zoth Bolt redesign prompt.
-- **`POST /api/zoth/self-critique`**: Scores any HTML/app against the 100-point Design Director rubric (`Hierarchy`, `Responsiveness`, `Visual Craft`, `Interactivity`, `AEO & Conversion`) and auto-polishes CSS with fluid `clamp()` typography and overflow guards.
-- **`ZothGuardrailBar`**: Live 8-point scoreboard in the Workbench with **1-Click "🛠️ Auto-Heal to 100/100 Guardrail"** (automatically writes `public/robots.txt`, `netlify.toml`, `Schema.org @graph` JSON-LD, OpenGraph headers, and Sovereign Attribution).
-
----
-
-## 🔌 18-Tool Model Context Protocol (MCP) Server
-
-Connect Claude Code, Cursor, Antigravity (`agy`), Cline, or Hermes directly to Zoth Bolt via `packages/mcp-server/index.mjs`:
+Register `packages/mcp-server/index.mjs` (Model Context Protocol JSON-RPC 2.0 over stdio) in Claude Code, Cursor, Hermes, or `agy`. The server reads `WEBGEN_URL` (default `http://localhost:5173`) and forwards calls to `/api/webgen/control`, `/api/zoth/url-blueprint`, and `/api/zoth/self-critique`:
 
 ```json
 {
   "mcpServers": {
     "zoth-bolt": {
       "command": "node",
-      "args": ["~/NullAITech/bolt.diy/packages/mcp-server/index.mjs"],
+      "args": ["/path/to/zoth-webgen/packages/mcp-server/index.mjs"],
       "env": {
-        "WEBGEN_BASE_URL": "http://127.0.0.1:5173"
+        "WEBGEN_URL": "http://127.0.0.1:5173"
       }
     }
   }
 }
 ```
 
-**Available MCP Tools (18)**:
-- `zoth_bolt_search_free_icons` • `zoth_bolt_get_svg_pixel_library` • `zoth_bolt_list_motion_templates` • `zoth_bolt_deconstruct_live_url` • `zoth_bolt_self_critique_and_polish`
-- `webgen_set_prompt` • `webgen_trigger_submit` • `webgen_prompt_and_build` • `webgen_run_tool` • `webgen_select_framework` • `webgen_apply_design_preset` • `webgen_get_design_catalog` • `webgen_insert_media_pack` • `webgen_get_status` • `webgen_list_files` • `webgen_read_file` • `webgen_write_file` • `webgen_get_preview_url`
+Exposed tools:
 
----
+- `zoth_bolt_search_free_icons`, `zoth_bolt_get_svg_pixel_library`, `zoth_bolt_list_motion_templates`, `zoth_bolt_deconstruct_live_url`, `zoth_bolt_self_critique_and_polish`
+- `webgen_set_prompt`, `webgen_trigger_submit`, `webgen_prompt_and_build`, `webgen_run_tool`, `webgen_select_framework`, `webgen_apply_design_preset`, `webgen_get_design_catalog`, `webgen_insert_media_pack`, `webgen_get_status`, `webgen_list_files`, `webgen_read_file`, `webgen_write_file`, `webgen_get_preview_url`
 
-## 🚀 Quick Start & ZothOS CLI
-
-```bash
-# Check daemon health & status
-bolt.diy --status
-bolt status
-
-# Query active providers & motion templates
-bolt providers
-bolt templates
-
-# Output deterministic JSON telemetry
-bolt.diy --json
-
-# Run local server on port 5173
-bolt.diy serve --port 5173
-```
-
----
-
-## ☕ 100% Free Open-Access Architecture & Support
-
-Zoth Bolt is **100% free, unlocked, and sovereign by default**. There are zero paywalls, zero cloud subscriptions, zero telemetry leaks, and zero locked templates.
-
-If you appreciate local-first AI engineering and high-craft motion design, support continued development:
-
-- ☕ **Buy Us a Coffee (Stripe)**: [https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X](https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X)
-- ◎ **Solana Tip Address**: `GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK`
-
----
-
-## 📜 Open-Source Lineage & Attribution
-
-- **Engineered by**: **1nc0gn30 • NullAI ([@1nc0gn30](https://github.com/1nc0gn30))** • **[NullAI Platform](https://nullai.tech)**
-- **Open-Source Foundation**: Proudly built on the open-source **[`bolt.diy`](https://github.com/stackblitz-labs/bolt.diy)** project (MIT License) and heavily expanded for **[Zoth Studio v2](https://zoth.nullai.tech)** and **[ZothOS Linux 3.3](https://zothos.nullai.tech)**.
-
----
-
-## 🏛️ ZothOS v3.4, Zoth Studio v2 & Obsidian Second Brain Ecosystem
-
-```mermaid
-flowchart LR
-    subgraph ZothOS["🐧 ZothOS v3.4 CLI & Braille TUI"]
-        CLI["bolt.diy --help / --json"]
-        TUI["bolt.diy-tui<br/>Unicode U+2800 2x4 Braille"]
-    end
-
-    subgraph Workstation["⚡ Sovereign Workstation"]
-        WEB["http://127.0.0.1:5173<br/>REST API & /health"]
-    end
-
-    subgraph Studio["🌌 Zoth Studio v2 & ZothOS-Lite"]
-        GODMODE["http://127.0.0.1:3000/tools/bolt.diy<br/>God-Mode Workstation"]
-        LITE["http://127.0.0.1:8145<br/>ZothOS-Lite Web Desktop"]
-    end
-
-    subgraph SecondBrain["💎 Obsidian Second Brain & STDP"]
-        TRACKER["http://127.0.0.1:8151<br/>Zoth Obsidian Tracker"]
-        NEURO["http://127.0.0.1:8094<br/>Neuro-Memory STDP Cortex"]
-        NOTE["Studio/Tools/Studio bolt.diy.md"]
-    end
-
-    CLI --> WEB
-    TUI --> WEB
-    WEB <--> GODMODE
-    WEB <--> LITE
-    WEB --> TRACKER
-    TRACKER <--> NOTE
-    NOTE <--> NEURO
-```
-
-### Cross-Surface Integration Matrix
-
-| Surface | Endpoint / Binary | Capabilities |
-| :--- | :--- | :--- |
-| **Standalone Workstation** | `http://127.0.0.1:5173` | 100% Free & Open-Access Web Deck, live `/health` & REST telemetry |
-| **Zoth Studio v2 Route** | `http://127.0.0.1:3000/tools/bolt.diy` | Interactive God-Mode component inside Zoth Studio (`https://zoth.nullai.tech`) |
-| **ZothOS v3.4 CLI & TUI** | `bolt.diy` / `bolt.diy-tui` | Global binary in `/usr/local/bin/` with Unicode `U+2800` Braille TUI & `--json` output |
-| **ZothOS-Lite Web Desktop** | `http://127.0.0.1:8145` | Browser-native KDE-style window manager & terminal launcher |
-| **Zoth Obsidian Tracker** | `http://127.0.0.1:8151` | Interactive Obsidian Second Brain vault explorer (`~/Documents/Obsidian Vault/Studio/Tools/Studio bolt.diy.md`) |
-| **Neuro-Memory STDP Cortex** | `http://127.0.0.1:8094` | 3-Factor STDP synaptic memory daemon & 21-tool MCP server |
+## Verification & Tests
 
 ```bash
-# Inspect CLI & Unicode U+2800 Braille TUI on ZothOS v3.4
-bolt.diy --help
-bolt.diy-tui --status
-bolt.diy-tui --json
-
-# Verify Second Brain Vault & 12-Step Verification Gallery on :8151
-zoth-obsidian-tracker --verify
+pnpm run typecheck
+pnpm run lint
+pnpm run test
+gitleaks detect --source . --no-banner --redact
 ```
 
----
+## Repository Map
 
-## ☕ Support & Attribution
+<details>
+<summary>Top-level files and directories</summary>
 
-Engineered by **Neal Frazier Tech (@1nc0gn30) • NullAI Platform** · [GitHub (zoth-webgen)](https://github.com/1nc0gn30/zoth-webgen) · [NullAI Platform](https://nullai.tech)
-
-Zoth Bolt is 100% free and open-access with zero paywalls. Optional support:
-- [Buy Us a Coffee (Stripe)](https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X)
-- **Solana Tip Address**: `GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK`
-
-## Sovereign Surfaces
-
-_Machine-generated surface inventory (docs/tools/layerD_probe.py). Do not hand-edit; re-run the probe instead.
-
-**What it does.** Zoth Bolt — Zoth Bolt (v2.5.0) — Flagship sovereign full-stack AI web, 3D shader, and motion architect on :5173 with local Ollama, 19+ LLM providers, and WebContainer live synthesis.
-
-**Category.** Autonomous Web  ·  **Version.** 3.5.0  ·  **Execution type.** `local_cli`
-
-**Architecture & port.** Canonical source: `~/NullAITech/bolt.diy`. Assigned `localPort` **5173** (`http://127.0.0.1:5173`).
-
-**ZothOS CLI usage.**
-
-```bash
-zoth-bolt --help     # exit 0
-zoth-bolt --json     # exit 0
+```text
+zoth-webgen/
+├── README.md                        # this file
+├── package.json                     # scripts (dev/build/start/typecheck/lint/test), Node >=18.18.0
+├── server.py                        # static public/ server + /health, /api/providers, /api/templates (:5173)
+├── vite.config.ts                   # dev host 127.0.0.1, port 5173, strictPort
+├── pre-start.cjs  bindings.sh       # dev startup helpers
+├── public/assets/zoth-bolt-hero.svg# hero banner
+├── app/routes/api.zoth.*            # url-blueprint, self-critique, bridge, everywhere, soul
+├── app/routes/api.webgen.*          # control, events
+├── app/routes/api.health.ts         # Remix health loader
+├── app/components/motion/           # motion template components
+├── packages/mcp-server/index.mjs    # 18-tool MCP server (stdio)
+├── mcp/server.mjs                   # MCP helper
+├── docker-compose.yaml Dockerfile   # port 5173 mappings
+├── .env.example                     # OLLAMA_API_BASE_URL=http://127.0.0.1:11434, PORT=5173
+├── docs/  tests/e2e/  electron/     # docs, Playwright specs, desktop shell
+└── LICENSE                          # MIT
 ```
 
-**Zoth Studio route.** https://zoth.nullai.tech/tools/zoth-bolt
+</details>
 
-_Verified 2026-11-15 across the three install surfaces (`/usr/local/bin`, `~/.local/bin`, `zoth-os/config/includes.chroot/usr/local/bin`)._
+## Lineage, License & Support
+
+- **Foundation**: Built on open-source [`bolt.diy`](https://github.com/stackblitz-labs/bolt.diy) (MIT License).
+- **Open access**: Free and unlocked by default with zero paywalls, zero license modals, and zero telemetry locks.
+- **License**: MIT — see [LICENSE](LICENSE) (StackBlitz, Inc. and bolt.diy contributors, 2024).
+- **Support**: [Buy Us a Coffee via Stripe](https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X)
+
+Engineered by **Neal Frazier Tech** ([@1nc0gn30](https://github.com/1nc0gn30) · [1nc0gn30.si](https://1nc0gn30.si)) · [NullAI Platform](https://nullai.tech) · [Zoth Studio](https://zoth.nullai.tech)
